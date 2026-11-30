@@ -1,0 +1,9 @@
+# Optional drop-in: /etc/systemd/system/zara-backup.service.d/alerts.conf
+[Unit]
+OnFailure=zara-backup-alert.service
+
+[Service]
+ExecStartPost=-/usr/local/sbin/zara-host-alert backup-failure ""
+ReadWritePaths=/var/lib/zara/alerts
+StateDirectory=zara/alerts
+StateDirectoryMode=0700

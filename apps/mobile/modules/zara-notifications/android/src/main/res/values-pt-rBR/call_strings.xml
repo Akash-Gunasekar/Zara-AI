@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="zara_call_channel">Chamada em andamento</string>
+  <string name="zara_call_title">Chamada do Zara</string>
+  <string name="zara_call_text">O microfone está ativo</string>
+  <string name="zara_call_answer">Atender</string>
+  <string name="zara_call_decline">Recusar</string>
+</resources>

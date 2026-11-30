@@ -1,0 +1,13 @@
+[Unit]
+Description=Check host storage, backup health and SSH access rules
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/zara/backup.env
+ExecStart=/usr/local/sbin/zara-host-check
+StateDirectory=zara/alerts
+StateDirectoryMode=0700
+ProtectSystem=strict
+ReadWritePaths=/var/lib/zara/alerts
+ProtectHome=true
+PrivateTmp=true

@@ -1,0 +1,31 @@
+appId: com.zara.app
+---
+- runFlow: launch-app.yaml
+- runFlow:
+    when:
+      visible: "Sign up for Zara"
+    commands:
+      - tapOn: "Sign in"
+- extendedWaitUntil:
+    visible: "Sign in to Zara"
+    timeout: 15000
+- tapOn: "Email"
+- inputText: ${ZARA_ACTIVE_EMAIL}
+- tapOn: "Password"
+- inputText: ${ZARA_SCREENSHOT_PASSWORD}
+# hideKeyboard fails on newer simulators; tapping the title dismisses the keyboard everywhere.
+- tapOn: "Sign in to Zara"
+- tapOn: "Sign in"
+- tapOn:
+    text: "Not Now"
+    optional: true
+- tapOn:
+    text: "Don’t allow"
+    optional: true
+- tapOn:
+    text: "Don't allow"
+    optional: true
+# A new account answers the signup survey before the inbox.
+- extendedWaitUntil:
+    visible: "Account|Settings|.*How did you hear about us.*"
+    timeout: 40000

@@ -1,0 +1,17 @@
+#cloud-config
+# Zara on a fresh Ubuntu server: paste this file into your host's "user data" field.
+# Both settings are optional. With no domain, Zara answers only on this server's loopback,
+# so reach it through an SSH tunnel. Log in and read the message for the next steps.
+write_files:
+  - path: /run/zara/settings.env
+    permissions: "0600"
+    content: |
+      # A hostname whose DNS points at this server, such as app.example.com. Serves Zara there with HTTPS.
+      ZARA_DOMAIN=
+      # A model for everyone on this server. You can also connect one in the app after signing up.
+      OPENROUTER_API_KEY=
+
+runcmd:
+  - mkdir -p /opt/zara
+  - curl -fsSL --retry 5 --retry-all-errors -o /opt/zara/setup-server.sh https://raw.githubusercontent.com/elie222/zara/main/infra/cloud-init/setup-server.sh
+  - bash /opt/zara/setup-server.sh

@@ -1,0 +1,80 @@
+# See ../../self-host-kubernetes.md before applying.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespaces.yaml
+  - rbac.yaml
+  - storage.yaml
+  - postgres.yaml
+  - migrate.yaml
+  - bootstrap.yaml
+  - workloads.yaml
+  - limits.yaml
+  - network-policy.yaml
+  - sandbox-policy.yaml
+configMapGenerator:
+  - name: zara-config
+    namespace: zara
+    envs:
+      - config.env
+  - name: zara-installation
+    namespace: zara
+    envs:
+      - installation.env
+  - name: zara-migration-state
+    namespace: zara
+    envs:
+      - migration.env
+secretGenerator:
+  - name: zara-secrets
+    namespace: zara
+    envs:
+      - secrets.env
+generatorOptions:
+  disableNameSuffixHash: true
+  labels:
+    zara.example/phase: foundation
+replacements:
+  - source:
+      kind: ConfigMap
+      name: zara-installation
+      fieldPath: data.KUBERNETES_API_CIDR
+    targets:
+      - select:
+          kind: NetworkPolicy
+          name: zara-api
+        fieldPaths:
+          - spec.egress.5.to.0.ipBlock.cidr
+      - select:
+          kind: NetworkPolicy
+          name: zara-worker
+        fieldPaths:
+          - spec.egress.5.to.0.ipBlock.cidr
+  # Render the image boundary from the same setting as API/worker; no runtime
+  # admission parameter lookup or extra ConfigMap access is needed by the controller.
+  - source:
+      kind: ConfigMap
+      name: zara-config
+      fieldPath: data.KUBERNETES_SANDBOX_COMPUTER_IMAGE
+    targets:
+      - select:
+          kind: ValidatingAdmissionPolicy
+          name: zara-example-computers
+        fieldPaths:
+          - spec.validations.0.expression
+        options:
+          delimiter: "'"
+          index: 1
+  - source:
+      kind: ConfigMap
+      name: zara-installation
+      fieldPath: data.PREVIOUS_COMPUTER_IMAGE
+    targets:
+      - select:
+          kind: ValidatingAdmissionPolicy
+          name: zara-example-computers
+        fieldPaths:
+          - spec.validations.0.expression
+        options:
+          delimiter: "'"
+          index: 3

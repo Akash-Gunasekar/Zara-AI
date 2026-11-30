@@ -1,0 +1,6 @@
+[Default Applications]
+x-scheme-handler/http=zara-browser.desktop
+x-scheme-handler/https=zara-browser.desktop
+text/html=zara-browser.desktop
+x-scheme-handler/about=zara-browser.desktop
+x-scheme-handler/unknown=zara-browser.desktop

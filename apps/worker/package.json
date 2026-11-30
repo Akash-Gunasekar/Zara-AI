@@ -1,0 +1,27 @@
+{
+  "name": "@zara/worker",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../scripts/dev-watch.mjs src/index.ts",
+    "build": "node ../../scripts/build-server.mjs src/index.ts src/health-check.ts",
+    "start": "node --enable-source-maps dist/index.js",
+    "check": "tsrs --noEmit -p tsconfig.json",
+    "test": "vitest run --root ../.. apps/worker/src"
+  },
+  "dependencies": {
+    "@zara/adapter-kit": "workspace:*",
+    "@zara/adapters": "workspace:*",
+    "@zara/auth": "workspace:*",
+    "@zara/contracts": "workspace:*",
+    "@zara/core": "workspace:*",
+    "@zara/db": "workspace:*",
+    "@zara/logging": "workspace:*",
+    "@zara/memory": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}
