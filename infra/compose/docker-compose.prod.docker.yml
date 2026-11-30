@@ -58,7 +58,7 @@ services:
   # container with the project, which is how it finds the `web` screen proxy to
   # join each bot network.
   supervisor:
-    image: ${ZARA_IMAGE:-ghcr.io/elie222/zara/app}:${ZARA_IMAGE_TAG:-local}
+    image: ${ZARA_IMAGE:-ghcr.io/akash-gunasekar/zara-ai/app}:${ZARA_IMAGE_TAG:-local}
     build:
       context: ../..
       dockerfile: infra/compose/Dockerfile

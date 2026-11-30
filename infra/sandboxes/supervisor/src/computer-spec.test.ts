@@ -100,15 +100,15 @@ describe("graphical computer spec", () => {
     // Explicit "" stands for unset, so exported ZARA_COMPUTER_IMAGE* values cannot leak in.
     expect(resolveComputerImage("", "")).toBe("zara/computer:local");
     expect(resolveComputerImage("", "edge")).toBe("zara/computer:local");
-    expect(resolveComputerImage("ghcr.io/elie222/zara/computer", "edge")).toBe(
-      "ghcr.io/elie222/zara/computer:edge",
+    expect(resolveComputerImage("ghcr.io/akash-gunasekar/zara-ai/computer", "edge")).toBe(
+      "ghcr.io/akash-gunasekar/zara-ai/computer:edge",
     );
-    expect(resolveComputerImage("ghcr.io/elie222/zara/computer", "")).toBe(
-      "ghcr.io/elie222/zara/computer",
+    expect(resolveComputerImage("ghcr.io/akash-gunasekar/zara-ai/computer", "")).toBe(
+      "ghcr.io/akash-gunasekar/zara-ai/computer",
     );
     // Compose already appends the tag, so a tagged or pinned image is never tagged twice.
-    expect(resolveComputerImage("ghcr.io/elie222/zara/computer:edge", "edge")).toBe(
-      "ghcr.io/elie222/zara/computer:edge",
+    expect(resolveComputerImage("ghcr.io/akash-gunasekar/zara-ai/computer:edge", "edge")).toBe(
+      "ghcr.io/akash-gunasekar/zara-ai/computer:edge",
     );
     expect(resolveComputerImage("registry.example.com:5000/zara/computer", "v1.2.3")).toBe(
       "registry.example.com:5000/zara/computer:v1.2.3",
@@ -635,7 +635,7 @@ describe("graphical computer spec", () => {
   });
 
   it("pulls a missing computer image only from a registry the name spells out", () => {
-    expect(isRegistryQualifiedImage("ghcr.io/elie222/zara/computer:edge")).toBe(true);
+    expect(isRegistryQualifiedImage("ghcr.io/akash-gunasekar/zara-ai/computer:edge")).toBe(true);
     expect(isRegistryQualifiedImage("registry.test/zara/computer@sha256:0123")).toBe(true);
     expect(isRegistryQualifiedImage("localhost:5000/zara/computer")).toBe(true);
     expect(isRegistryQualifiedImage("localhost/zara/computer:local")).toBe(true);

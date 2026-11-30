@@ -155,9 +155,9 @@ this repository that is:
 
 | Image                             | Contents                                                                |
 | --------------------------------- | ----------------------------------------------------------------------- |
-| `ghcr.io/elie222/zara/app`      | api, worker, web, and sandbox supervisor — one image, multiple commands |
-| `ghcr.io/elie222/zara/computer` | Linux desktop used as each bot computer                                 |
-| `ghcr.io/elie222/zara/updater`  | the updater sidecar, plus the Docker CLI                                |
+| `ghcr.io/akash-gunasekar/zara-ai/app`      | api, worker, web, and sandbox supervisor — one image, multiple commands |
+| `ghcr.io/akash-gunasekar/zara-ai/computer` | Linux desktop used as each bot computer                                 |
+| `ghcr.io/akash-gunasekar/zara-ai/updater`  | the updater sidecar, plus the Docker CLI                                |
 
 `infra/compose/docker-compose.images.yml` is the no-checkout path for those app and computer tags
 plus Postgres. The supervisor runs from the app image on the internal network only (not a separate

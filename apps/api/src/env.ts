@@ -361,9 +361,10 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): AppEnv {
     emailFrom: optional(source.EMAIL_FROM),
     emailReplyTo: optional(source.EMAIL_REPLY_TO),
     inboundEmail: inboundEmailFromEnv(source),
-    stripeSecretKey: optional(source.STRIPE_SECRET_KEY),
-    stripeWebhookSecret: optional(source.STRIPE_WEBHOOK_SECRET),
-    stripePriceId: optional(source.STRIPE_PRICE_ID),
+    // Zara is payment-free: Stripe is never enabled, whatever the environment sets.
+    stripeSecretKey: undefined,
+    stripeWebhookSecret: undefined,
+    stripePriceId: undefined,
     dubApiKey: optional(source.DUB_API_KEY),
     emailEmulator: source.EMAIL_EMULATOR === "true" && source.NODE_ENV !== "production",
     experiments: optional(source.EXPERIMENTS),

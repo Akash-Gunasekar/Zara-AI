@@ -130,7 +130,7 @@ describe("renderStackEnv", () => {
     expect(lines.some((line) => line.startsWith("ZARA_IMAGE_TAG="))).toBe(false);
     expect(lines.some((line) => line.startsWith("ZARA_COMPUTER_IMAGE_TAG="))).toBe(false);
     // Everything else, including the image names and empty optional keys, stays verbatim.
-    expect(lines).toContain("ZARA_IMAGE=ghcr.io/elie222/zara/app");
+    expect(lines).toContain("ZARA_IMAGE=ghcr.io/akash-gunasekar/zara-ai/app");
     expect(lines).toContain("SANDBOX_PROVIDER=docker");
     expect(lines).toContain("OPENROUTER_API_KEY=");
     expect(rendered.endsWith("\n")).toBe(template.endsWith("\n"));

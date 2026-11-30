@@ -68,18 +68,18 @@ describe("repoIdentity", () => {
     const identity = "github.com/akash-gunasekar/zara";
     expect(repoIdentity("https://github.com/akash-gunasekar/zara")).toBe(identity);
     expect(repoIdentity("https://github.com/akash-gunasekar/zara.git")).toBe(identity);
-    expect(repoIdentity("git@github.com:elie222/zara.git")).toBe(identity);
+    expect(repoIdentity("git@github.com:akash-gunasekar/zara-ai.git")).toBe(identity);
     expect(repoIdentity("ssh://git@github.com/Elie222/Zara")).toBe(identity);
     expect(repoIdentity("not a url")).toBeNull();
   });
 
   it("only calls the real upstream official", () => {
-    expect(isOfficialRepoUrl("git@github.com:elie222/zara.git")).toBe(true);
+    expect(isOfficialRepoUrl("git@github.com:akash-gunasekar/zara-ai.git")).toBe(true);
     expect(isOfficialRepoUrl("https://github.com/zarabot/zara.git")).toBe(true);
     expect(isOfficialRepoUrl("git@github.com:zarabot/zara.git")).toBe(true);
     expect(isOfficialRepoUrl("https://github.com/attacker/zara")).toBe(false);
     expect(isOfficialRepoUrl("https://github.com/zarabot/zara-fork")).toBe(false);
-    expect(isOfficialRepoUrl("https://githubb.com/elie222/zara")).toBe(false);
+    expect(isOfficialRepoUrl("https://githubb.com/akash-gunasekar/zara-ai")).toBe(false);
   });
 });
 

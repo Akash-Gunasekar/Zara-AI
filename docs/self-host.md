@@ -20,12 +20,12 @@ English | [简体中文](./zh-CN/self-host.md)
 
 ## Published images (no checkout)
 
-Pull Postgres and `ghcr.io/elie222/zara/app` into any empty folder. No clone or image build.
+Pull Postgres and `ghcr.io/akash-gunasekar/zara-ai/app` into any empty folder. No clone or image build.
 Requires Docker Engine 26+ (API 1.45+ for bot home volume subpaths), the Compose plugin, curl, and OpenSSL.
 
 ```bash
 mkdir -p zara && cd zara &&
-curl -fsSLO https://raw.githubusercontent.com/elie222/zara/main/infra/compose/install-images.sh &&
+curl -fsSLO https://raw.githubusercontent.com/akash-gunasekar/zara-ai/main/infra/compose/install-images.sh &&
 bash install-images.sh
 ```
 
@@ -39,7 +39,7 @@ When `ZARA_IMAGE_TAG` is a release such as `v0.8.0`, the installer downloads the
 from that release instead of `main`.
 
 `SANDBOX_PROVIDER` defaults to `docker`. The images Compose file runs a sandbox supervisor
-(from the app image, on the internal network only) and pulls `ghcr.io/elie222/zara/computer`.
+(from the app image, on the internal network only) and pulls `ghcr.io/akash-gunasekar/zara-ai/computer`.
 Signup and local Docker computers work without an E2B account. Optional remote providers: set
 `SANDBOX_PROVIDER` to `e2b`, `novita`, `daytona`, `createos`, or `boat` and add the matching API key. The published-images
 Compose stack requires `SANDBOX_SUPERVISOR_TOKEN` for every provider; leave it empty and `compose up` fails closed.
@@ -84,7 +84,7 @@ Server panels that deploy a Compose file from a URL (Hostinger's Docker Manager,
 and similar) need no shell, installer or `.env`. Paste:
 
 ```text
-https://raw.githubusercontent.com/elie222/zara/main/infra/compose/docker-compose.standalone.yml
+https://raw.githubusercontent.com/akash-gunasekar/zara-ai/main/infra/compose/docker-compose.standalone.yml
 ```
 
 It is the images Compose file with one addition: on first start, a one-shot `secrets` service
