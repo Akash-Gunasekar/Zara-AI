@@ -161,6 +161,15 @@
         "owner": "akash-gunasekar",
         "repo": "zara-ai"
       }
-    ]
+    ],
+    "appx": {
+      "applicationId": "Zara",
+      "displayName": "Zara",
+      "identityName": "Zara",
+      "publisher": "CN=Zara",
+      "publisherDisplayName": "Zara",
+      "backgroundColor": "#0b7a5e",
+      "showNameOnTiles": false
+    }
   }
 }
