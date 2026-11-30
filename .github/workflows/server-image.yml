@@ -1,6 +1,7 @@
 name: server-image
 
-# Publishes the Zara server images to GHCR so install-images.sh, Render and Railway can pull them:
+# Publishes multi-arch (amd64 + arm64) Zara server images to GHCR so install-images.sh, Render,
+# Railway and Oracle's Ampere (ARM) free VMs can pull them:
 #   ghcr.io/<owner>/zara-ai/app, /computer, /updater
 on:
   push:
@@ -20,13 +21,18 @@ permissions:
   packages: write
 
 jobs:
-  image:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
+  build:
+    name: build ${{ matrix.name }} ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
+        name: [app, updater, computer]
+        arch: [amd64, arm64]
         include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
           - { name: app, dockerfile: infra/compose/Dockerfile, context: . }
           - { name: updater, dockerfile: infra/updater/Dockerfile, context: . }
           - { name: computer, dockerfile: infra/sandboxes/computer/Dockerfile, context: infra/sandboxes/computer }
@@ -40,15 +46,52 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ github.token }}
-      - uses: docker/build-push-action@v6
+      - id: build
+        uses: docker/build-push-action@v6
         with:
           context: ${{ matrix.context }}
           file: ${{ matrix.dockerfile }}
-          push: true
-          tags: |
-            ${{ steps.repo.outputs.image }}:latest
-            ${{ steps.repo.outputs.image }}:sha-${{ github.sha }}
+          platforms: linux/${{ matrix.arch }}
+          outputs: type=image,name=${{ steps.repo.outputs.image }},push-by-digest=true,name-canonical=true,push=true
           build-args: ${{ matrix.name == 'app' && format('GIT_SHA={0}', github.sha) || '' }}
-          cache-from: type=gha,scope=${{ matrix.name }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+          cache-from: type=gha,scope=${{ matrix.name }}-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}-${{ matrix.arch }}
           provenance: false
+      - name: Export digest
+        run: |
+          mkdir -p /tmp/digests
+          digest="${{ steps.build.outputs.digest }}"
+          touch "/tmp/digests/${digest#sha256:}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digests-${{ matrix.name }}-${{ matrix.arch }}
+          path: /tmp/digests/*
+          if-no-files-found: error
+
+  merge:
+    name: publish ${{ matrix.name }}
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        name: [app, updater, computer]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: digests-${{ matrix.name }}-*
+          path: /tmp/digests
+          merge-multiple: true
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Create multi-arch manifest
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}/${{ matrix.name }}"
+          cd /tmp/digests
+          docker buildx imagetools create \
+            -t "$image:latest" -t "$image:sha-${GITHUB_SHA}" \
+            $(printf "$image@sha256:%s " *)
+          docker buildx imagetools inspect "$image:latest"
