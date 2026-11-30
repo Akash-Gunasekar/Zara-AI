@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerabilities
+    url: https://github.com/akash-gunasekar/zara/blob/main/SECURITY.md
+    about: Report security issues to security@zara.example — do not open a public issue.
+  - name: User support
+    url: mailto:support@zara.example
+    about: Questions about using Zara or self-hosting help.
+  - name: Maintainer
+    url: mailto:elie@zara.example
+    about: Reach the maintainer directly.

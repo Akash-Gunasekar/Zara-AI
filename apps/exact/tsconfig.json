@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@zara/contracts": ["./shared/contracts"],
+      "@zara/contracts/network-host": ["./shared/network-host"],
+      "@zara/core/app-catalog": ["./shared/app-catalog"],
+      "@zara/core/avatar-art": ["./shared/avatar-art"],
+      "@zara/core/bot-sections": ["./shared/bot-sections"],
+      "@zara/core/chat-snooze": ["./shared/chat-snooze"],
+      "@zara/core/live-thread": ["./shared/live-thread"],
+      "@zara/core/routine-presets": ["./shared/routine-presets"],
+      "@zara/core/signup-policy": ["./shared/signup-policy"],
+      "@zara/core/thread-cards": ["./shared/thread-cards"]
+    }
+  }
+}
