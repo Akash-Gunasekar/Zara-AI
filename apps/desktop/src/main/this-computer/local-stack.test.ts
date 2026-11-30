@@ -94,20 +94,17 @@ describe("stack locations", () => {
 });
 
 describe("resolveImageTag", () => {
-  it("pins installed builds to their own version", () => {
-    expect(resolveImageTag({ version: "0.2.0", packaged: true })).toBe("v0.2.0");
-  });
-
-  it("follows edge for development builds and prereleases", () => {
-    expect(resolveImageTag({ version: "0.2.0", packaged: false })).toBe("edge");
-    expect(resolveImageTag({ version: "0.2.0-beta.1", packaged: true })).toBe("edge");
+  it("follows the published latest images for installed and development builds", () => {
+    expect(resolveImageTag({ version: "0.2.0", packaged: true })).toBe("latest");
+    expect(resolveImageTag({ version: "0.2.0", packaged: false })).toBe("latest");
+    expect(resolveImageTag({ version: "0.2.0-beta.1", packaged: true })).toBe("latest");
   });
 
   it("lets ZARA_IMAGE_TAG override everything", () => {
     expect(resolveImageTag({ version: "0.2.0", packaged: true, override: " v9.9.9 " })).toBe(
       "v9.9.9",
     );
-    expect(resolveImageTag({ version: "0.2.0", packaged: true, override: "" })).toBe("v0.2.0");
+    expect(resolveImageTag({ version: "0.2.0", packaged: true, override: "" })).toBe("latest");
   });
 });
 

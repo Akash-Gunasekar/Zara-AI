@@ -90,10 +90,7 @@ export function stackResourceDir(input: {
 
 const STABLE_VERSION = /^\d+\.\d+\.\d+$/;
 
-/**
- * Installed builds pin images to their own version so the DMG and the multi-arch
- * images move together; development builds follow `edge`.
- */
+/** Every build follows the published `latest` images unless ZARA_IMAGE_TAG names another tag. */
 export function resolveImageTag(input: {
   version: string;
   packaged: boolean;
@@ -101,8 +98,8 @@ export function resolveImageTag(input: {
 }): string {
   const override = input.override?.trim();
   if (override) return override;
-  if (input.packaged && STABLE_VERSION.test(input.version)) return `v${input.version}`;
-  return "edge";
+  // Zara publishes its server images as `latest`; versioned tags are not produced.
+  return "latest";
 }
 
 const GENERATED_SECRETS: Record<string, number> = {

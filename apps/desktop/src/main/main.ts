@@ -49,6 +49,7 @@ import {
 } from "./setup/setup-config.js";
 import {
   clearSetup,
+  hasSavedSetup,
   readSetup,
   readUiLocale,
   savedStartupTarget,
@@ -107,10 +108,11 @@ import {
 } from "./this-computer/local-settings.js";
 import { syncLocalSignup } from "./this-computer/local-signup.js";
 import {
+  allocateLoopbackPort,
   defaultSleep,
   LocalStackController,
+  portFreeOnLoopback,
   readStackToken,
-  readStackWebUrl,
   resolveImageTag,
   stackDir,
   stackResourceDir,
@@ -118,6 +120,7 @@ import {
 import type { ServerBundle } from "./this-computer/mac-runtime.js";
 import { nativeStackEligible, readServerBundle } from "./this-computer/mac-runtime.js";
 import { NativeStackController, prefetchForUpdate } from "./this-computer/native-stack.js";
+import { chooseLocalWebUrl } from "./this-computer/web-port.js";
 import { stackAddressVerifier } from "./this-computer/stack-identity-request.js";
 import {
   StackStopMenuAvailability,
@@ -700,7 +703,25 @@ app.whenReady().then(async () => {
   });
   const localWebUrl =
     process.env.ZARA_LOCAL_WEB_URL?.trim() ||
-    (await readStackWebUrl(userStackDir, LOCAL_WEB_URL));
+    (await chooseLocalWebUrl({
+      userDataDir,
+      stackDir: userStackDir,
+      defaultUrl: LOCAL_WEB_URL,
+      portFree: portFreeOnLoopback,
+      allocatePort: allocateLoopbackPort,
+    }));
+  // A first launch sets up the app-managed local stack by itself: no choice, no address to type.
+  // An explicit web URL or forced setup (test and performance harnesses) keeps its own path.
+  if (
+    desktop.currentSetup === null &&
+    !(await hasSavedSetup(userDataDir)) &&
+    !process.env.ZARA_WEB_URL?.trim() &&
+    process.env.ZARA_FORCE_SETUP !== "1"
+  ) {
+    const automatic = { mode: "new", serverUrl: localWebUrl } as const;
+    await writeSetup(userDataDir, automatic);
+    desktop.currentSetup = automatic;
+  }
   const imageTag = resolveImageTag({
     version: app.getVersion(),
     packaged: app.isPackaged,
