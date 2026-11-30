@@ -103,7 +103,7 @@ describeLive("live release-watch eval (GPT 5.6 Luna + GitHub emulator)", () => {
     await rpc(handles.app, cookie, "threads/send", {
       botId: bot.id,
       text: [
-        "Create a daily task to watch for new releases of elie222/zara",
+        "Create a daily task to watch for new releases of akash-gunasekar/zara-ai",
         "and stay current on the project's capabilities.",
       ].join(" "),
     });

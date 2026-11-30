@@ -7,7 +7,7 @@ set -Eeuo pipefail
 
 readonly INSTALL_DIR="${ZARA_INSTALL_DIR:-/opt/zara}"
 readonly SETTINGS_FILE="${ZARA_SETTINGS_FILE:-/run/zara/settings.env}"
-readonly DOWNLOAD_BASE="${ZARA_DOWNLOAD_BASE:-https://raw.githubusercontent.com/elie222/zara/main/infra/compose}"
+readonly DOWNLOAD_BASE="${ZARA_DOWNLOAD_BASE:-https://raw.githubusercontent.com/akash-gunasekar/zara-ai/main/infra/compose}"
 readonly HTTPS_PROJECT="zara-https"
 # The same Caddy build as docker-compose.prod.yml.
 readonly CADDY_IMAGE="${CADDY_IMAGE:-caddy:2@sha256:df7f1c2fb114453b951de51a98efc010db1655a92c2e86be6706714e2417a78d}"

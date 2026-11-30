@@ -75,7 +75,7 @@ ZARA_BACKUP_MIN_FREE_GB=5
 获取与当前运行版本对应的脚本和服务单元，然后启用定时器：
 
 ```bash
-base=https://raw.githubusercontent.com/elie222/zara/vX.Y.Z/infra
+base=https://raw.githubusercontent.com/akash-gunasekar/zara-ai/vX.Y.Z/infra
 sudo curl -fsSL "$base/compose/backup-prod.sh" -o /usr/local/sbin/zara-backup
 sudo chmod 755 /usr/local/sbin/zara-backup
 for unit in zara-backup.service zara-backup.timer; do
@@ -96,7 +96,7 @@ sudo systemctl start zara-backup.service
 获取脚本，并对复制过去的加密快照运行：
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/elie222/zara/vX.Y.Z/infra/compose/backup-drill.sh
+curl -fsSLO https://raw.githubusercontent.com/akash-gunasekar/zara-ai/vX.Y.Z/infra/compose/backup-drill.sh
 bash backup-drill.sh ./<stamp> zara-backup.key
 ```
 

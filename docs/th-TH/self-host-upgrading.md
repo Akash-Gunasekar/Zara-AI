@@ -93,9 +93,9 @@ WHERE "connectorId" = 'pipedream' AND "status" = 'connected' AND "providerRef" =
 
 | Image                             | เนื้อหา                                                        |
 | --------------------------------- | ------------------------------------------------------------ |
-| `ghcr.io/elie222/zara/app`      | api, worker, web และ sandbox supervisor: image เดียว หลายคำสั่ง |
-| `ghcr.io/elie222/zara/computer` | Linux desktop ที่ใช้เป็น computer ของแต่ละ bot                    |
-| `ghcr.io/elie222/zara/updater`  | updater sidecar พร้อม Docker CLI                              |
+| `ghcr.io/akash-gunasekar/zara-ai/app`      | api, worker, web และ sandbox supervisor: image เดียว หลายคำสั่ง |
+| `ghcr.io/akash-gunasekar/zara-ai/computer` | Linux desktop ที่ใช้เป็น computer ของแต่ละ bot                    |
+| `ghcr.io/akash-gunasekar/zara-ai/updater`  | updater sidecar พร้อม Docker CLI                              |
 
 `infra/compose/docker-compose.images.yml` คือทางที่ไม่ต้องมี checkout สำหรับ tag ของ app และ computer เหล่านั้น พร้อม Postgres supervisor รันจาก image ของ app บนเครือข่ายภายในเท่านั้น (ไม่มี image supervisor ที่เผยแพร่แยก และไม่มี port บนเครื่อง) production Compose (`docker-compose.prod.yml`) ก็ pull tag ของ app เดียวกันได้เมื่อตั้ง `ZARA_IMAGE_TAG` เป็นค่าที่เผยแพร่แล้ว
 

@@ -18,7 +18,7 @@ Zara 需要持续运行的后端服务，不是静态网站；`apps/www` 中的�
 
 ```bash
 mkdir -p zara && cd zara &&
-curl -fsSLO https://raw.githubusercontent.com/elie222/zara/main/infra/compose/install-images.sh &&
+curl -fsSLO https://raw.githubusercontent.com/akash-gunasekar/zara-ai/main/infra/compose/install-images.sh &&
 bash install-images.sh
 ```
 
@@ -77,7 +77,7 @@ app.example.com {
 能从 URL 部署 Compose 文件的服务器面板（Hostinger 的 Docker Manager、Coolify、Dokploy 等）不需要 shell、安装器或 `.env`。粘贴：
 
 ```text
-https://raw.githubusercontent.com/elie222/zara/main/infra/compose/docker-compose.standalone.yml
+https://raw.githubusercontent.com/akash-gunasekar/zara-ai/main/infra/compose/docker-compose.standalone.yml
 ```
 
 它就是镜像版 Compose 文件，只多一项：首次启动时，一次性的 `secrets` 服务会把安装器会生成的所有密钥（见[密钥清单](./self-host-secrets.md)）生成到 `secrets` 卷中。之后的启动会复用它们，绝不替换。每个服务只拿到自己用到的密钥副本。你在面板中设为环境变量的值总是优先于生成值，因此要么在首次启动前设置，要么不设置：修改数据库密码或 `ENCRYPTION_KEY` 会破坏已有安装。

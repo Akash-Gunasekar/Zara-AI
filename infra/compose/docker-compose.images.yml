@@ -384,7 +384,7 @@ services:
 
   # Pull-only stub so `compose up` fetches the published desktop image without a checkout.
   computer:
-    image: ${ZARA_COMPUTER_IMAGE:-ghcr.io/elie222/zara/computer}:${ZARA_COMPUTER_IMAGE_TAG:-latest}
+    image: ${ZARA_COMPUTER_IMAGE:-ghcr.io/akash-gunasekar/zara-ai/computer}:${ZARA_COMPUTER_IMAGE_TAG:-latest}
     # Keep locally cached rollback images; latest still refreshes when explicitly pulled.
     pull_policy: missing
     command: ["true"]
@@ -422,7 +422,7 @@ services:
   # Runs from the app image. Not published as its own image and not exposed on the host:
   # access to the supervisor is equivalent to control of the Docker host.
   supervisor:
-    image: ${ZARA_IMAGE:-ghcr.io/elie222/zara/app}:${ZARA_IMAGE_TAG:-latest}
+    image: ${ZARA_IMAGE:-ghcr.io/akash-gunasekar/zara-ai/app}:${ZARA_IMAGE_TAG:-latest}
     restart: unless-stopped
     command: ["pnpm", "--filter", "@zara/sandbox-supervisor", "start"]
     init: true
@@ -438,7 +438,7 @@ services:
       SUPERVISOR_HOST: "0.0.0.0"
       SUPERVISOR_PORT: "7091"
       DOCKER_SOCKET: /var/run/docker.sock
-      ZARA_COMPUTER_IMAGE: ${ZARA_COMPUTER_IMAGE:-ghcr.io/elie222/zara/computer}:${ZARA_COMPUTER_IMAGE_TAG:-latest}
+      ZARA_COMPUTER_IMAGE: ${ZARA_COMPUTER_IMAGE:-ghcr.io/akash-gunasekar/zara-ai/computer}:${ZARA_COMPUTER_IMAGE_TAG:-latest}
       ZARA_COMPUTER_MEMORY: ${ZARA_COMPUTER_MEMORY:-2g}
       ZARA_COMPUTER_CPUS: ${ZARA_COMPUTER_CPUS:-2}
       ZARA_COMPUTER_PIDS_LIMIT: ${ZARA_COMPUTER_PIDS_LIMIT:-2048}
@@ -486,7 +486,7 @@ services:
   # container gets the owner login: the API and worker connect as zara_app, which row-level
   # security binds, so code running in either cannot find a login that bypasses it.
   migrate:
-    image: ${ZARA_IMAGE:-ghcr.io/elie222/zara/app}:${ZARA_IMAGE_TAG:-latest}
+    image: ${ZARA_IMAGE:-ghcr.io/akash-gunasekar/zara-ai/app}:${ZARA_IMAGE_TAG:-latest}
     working_dir: /app/apps/api
     command: ["pnpm", "db:deploy"]
     restart: "no"
@@ -506,7 +506,7 @@ services:
         condition: service_healthy
 
   api:
-    image: ${ZARA_IMAGE:-ghcr.io/elie222/zara/app}:${ZARA_IMAGE_TAG:-latest}
+    image: ${ZARA_IMAGE:-ghcr.io/akash-gunasekar/zara-ai/app}:${ZARA_IMAGE_TAG:-latest}
     restart: unless-stopped
     # Node runs directly, not through pnpm: pnpm does not pass SIGTERM on, so a stop would kill the
     # process before its graceful shutdown finishes in-flight requests and jobs.
@@ -609,7 +609,7 @@ services:
       retries: 20
 
   worker:
-    image: ${ZARA_IMAGE:-ghcr.io/elie222/zara/app}:${ZARA_IMAGE_TAG:-latest}
+    image: ${ZARA_IMAGE:-ghcr.io/akash-gunasekar/zara-ai/app}:${ZARA_IMAGE_TAG:-latest}
     restart: unless-stopped
     # Directly, not through pnpm, so a stop reaches it (see the api command).
     working_dir: /app/apps/worker
@@ -655,7 +655,7 @@ services:
         condition: service_healthy
 
   web:
-    image: ${ZARA_IMAGE:-ghcr.io/elie222/zara/app}:${ZARA_IMAGE_TAG:-latest}
+    image: ${ZARA_IMAGE:-ghcr.io/akash-gunasekar/zara-ai/app}:${ZARA_IMAGE_TAG:-latest}
     restart: unless-stopped
     # Directly, not through pnpm, so a stop reaches it (see the api command).
     working_dir: /app/apps/web
@@ -750,7 +750,7 @@ services:
   # Opt-in only: this process has root-equivalent Docker access, never a published port.
   updater:
     profiles: [updater]
-    image: ${ZARA_UPDATER_IMAGE:-ghcr.io/elie222/zara/updater}:${ZARA_UPDATER_IMAGE_TAG:-latest}
+    image: ${ZARA_UPDATER_IMAGE:-ghcr.io/akash-gunasekar/zara-ai/updater}:${ZARA_UPDATER_IMAGE_TAG:-latest}
     restart: unless-stopped
     # Allow a 10-minute pull, 90-minute recreate and 90-minute recovery, plus checks.
     stop_grace_period: 4h
@@ -765,8 +765,8 @@ services:
       ZARA_UPDATER_TOKEN: ${ZARA_UPDATER_TOKEN:-}
       ZARA_UPDATER_HOST: "0.0.0.0"
       ZARA_UPDATER_PORT: "7092"
-      ZARA_IMAGE: ${ZARA_IMAGE:-ghcr.io/elie222/zara/app}
-      ZARA_COMPUTER_IMAGE: ${ZARA_COMPUTER_IMAGE:-ghcr.io/elie222/zara/computer}
+      ZARA_IMAGE: ${ZARA_IMAGE:-ghcr.io/akash-gunasekar/zara-ai/app}
+      ZARA_COMPUTER_IMAGE: ${ZARA_COMPUTER_IMAGE:-ghcr.io/akash-gunasekar/zara-ai/computer}
       COMPOSE_PROJECT_NAME: ${COMPOSE_PROJECT_NAME:-zara}
       ZARA_DEPLOY_DIR: ${ZARA_DEPLOY_DIR:-/srv/zara}
       ZARA_COMPOSE_FILE: ${ZARA_COMPOSE_FILE:-docker-compose.images.yml}

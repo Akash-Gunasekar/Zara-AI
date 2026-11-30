@@ -46,12 +46,12 @@ function fixture(
 }
 
 describe("ensureFirstBot", () => {
-  it("creates and greets Chief in a Space that never held a chat", async () => {
+  it("creates and greets Zara in a Space that never held a chat", async () => {
     const { deps, run } = fixture();
     await expect(run()).resolves.toEqual({ botId: "chief-new" });
     expect(deps.createBot).toHaveBeenCalledWith(
       actor,
-      expect.objectContaining({ name: "Chief", spawnKey: FIRST_BOT_SPAWN_KEY }),
+      expect.objectContaining({ name: "Zara", spawnKey: FIRST_BOT_SPAWN_KEY }),
     );
     expect(deps.introduce).toHaveBeenCalledWith(actor, { id: "chief-new" });
     expect(deps.promptFocus).toHaveBeenCalledWith(actor, "chief-new");
@@ -84,7 +84,7 @@ describe("ensureFirstBot", () => {
         where: {
           spaceId: "space-1",
           archivedAt: null,
-          OR: [{ spawnKey: FIRST_BOT_SPAWN_KEY }, { name: "Chief" }],
+          OR: [{ spawnKey: FIRST_BOT_SPAWN_KEY }, { name: "Zara" }],
         },
       }),
     );

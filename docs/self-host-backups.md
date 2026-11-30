@@ -92,7 +92,7 @@ already set in the deployment's `.env` for the updater is used as it is; a value
 Fetch the script and units for the release you run, then enable the timer:
 
 ```bash
-base=https://raw.githubusercontent.com/elie222/zara/vX.Y.Z/infra
+base=https://raw.githubusercontent.com/akash-gunasekar/zara-ai/vX.Y.Z/infra
 sudo curl -fsSL "$base/compose/backup-prod.sh" -o /usr/local/sbin/zara-backup
 sudo chmod 755 /usr/local/sbin/zara-backup
 for unit in zara-backup.service zara-backup.timer; do
@@ -116,7 +116,7 @@ snapshots only. Its script is not part of this install. Where you keep the ident
 it and run it on an encrypted snapshot you copied there:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/elie222/zara/vX.Y.Z/infra/compose/backup-drill.sh
+curl -fsSLO https://raw.githubusercontent.com/akash-gunasekar/zara-ai/vX.Y.Z/infra/compose/backup-drill.sh
 bash backup-drill.sh ./<stamp> zara-backup.key
 ```
 

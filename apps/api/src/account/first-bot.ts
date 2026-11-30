@@ -4,7 +4,7 @@ import type { PrismaClient } from "@zara/db";
 import { runAsSystem } from "@zara/db";
 import { bestEffort } from "@zara/logging";
 
-const FIRST_BOT_NAME = "Chief";
+const FIRST_BOT_NAME = "Zara";
 /** Also the key earlier web clients created it with, so their Chief is found, never duplicated. */
 
 type BotCreate = {

@@ -68,7 +68,7 @@ describe("the updater compose service", () => {
   it("is opt-in because it grants root-equivalent Docker access", () => {
     expect(updater.profiles).toEqual(["updater"]);
     expect(updater.environment?.ZARA_COMPUTER_IMAGE).toBe(
-      `\${ZARA_COMPUTER_IMAGE:-ghcr.io/elie222/zara/computer}`,
+      `\${ZARA_COMPUTER_IMAGE:-ghcr.io/akash-gunasekar/zara-ai/computer}`,
     );
     expect(updater.environment?.ZARA_AUTO_UPDATE_INTERVAL_HOURS).toBe(
       interpolated("ZARA_AUTO_UPDATE_INTERVAL_HOURS", "0"),
@@ -122,8 +122,8 @@ describe("the updater compose service", () => {
   });
 
   it("uses the official registry namespace and digest-pins third-party runtime images", () => {
-    expect(updater.image).toContain("ghcr.io/elie222/zara/updater");
-    expect(compose.services.api?.image).toContain("ghcr.io/elie222/zara/app");
+    expect(updater.image).toContain("ghcr.io/akash-gunasekar/zara-ai/updater");
+    expect(compose.services.api?.image).toContain("ghcr.io/akash-gunasekar/zara-ai/app");
     expect(compose.services.postgres?.image).toMatch(
       /^\$\{POSTGRES_IMAGE:-postgres:18@sha256:edb0c08dc33befd0262ab3b5cf1c4f3f8cfd8b09e88c05b45adee29d6761ddb6\}$/,
     );

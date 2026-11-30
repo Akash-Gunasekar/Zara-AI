@@ -18,7 +18,7 @@ import { COMPUTER_IMAGE_CONTEXT_FILES } from "./computer-spec.js";
 
 const context = path.resolve(import.meta.dirname, "../../computer");
 const noContext = path.join(import.meta.dirname, "no-such-computer-context");
-const published = "ghcr.io/elie222/zara/computer:edge";
+const published = "ghcr.io/akash-gunasekar/zara-ai/computer:edge";
 const local = "zara/computer:local";
 const image = { "container.image.name": published };
 const progressLine = '{"status":"Downloading"}\n';

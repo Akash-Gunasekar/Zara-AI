@@ -17,7 +17,7 @@ log="${STUB_DOCKER_LOG:?}"
 printf 'docker %s\n' "$*" >> "$log"
 if [[ "${1:-}" == image && "${2:-}" == inspect ]]; then
   case "${!#}" in
-    ghcr.io/elie222/zara/*) echo https://github.com/akash-gunasekar/zara ;;
+    ghcr.io/akash-gunasekar/zara-ai/*) echo https://github.com/akash-gunasekar/zara ;;
     registry.example.com:5000/zara-fork/*) echo https://github.com/example/zara-fork ;;
     missing:*) echo "No such image" >&2; exit 1 ;;
     *) echo ;;
@@ -32,8 +32,8 @@ for a in "$@"; do
     config)
       if [[ " $* " == *" --images "* ]]; then
         printf '%s\n' \
-          ghcr.io/elie222/zara/app:edge \
-          ghcr.io/elie222/zara/computer:edge \
+          ghcr.io/akash-gunasekar/zara-ai/app:edge \
+          ghcr.io/akash-gunasekar/zara-ai/computer:edge \
           'postgres:16@sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5' \
           registry.example.com:5000/zara-fork/app:edge \
           missing:1

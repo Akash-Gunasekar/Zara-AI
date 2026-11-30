@@ -13,5 +13,5 @@ write_files:
 
 runcmd:
   - mkdir -p /opt/zara
-  - curl -fsSL --retry 5 --retry-all-errors -o /opt/zara/setup-server.sh https://raw.githubusercontent.com/elie222/zara/main/infra/cloud-init/setup-server.sh
+  - curl -fsSL --retry 5 --retry-all-errors -o /opt/zara/setup-server.sh https://raw.githubusercontent.com/akash-gunasekar/zara-ai/main/infra/cloud-init/setup-server.sh
   - bash /opt/zara/setup-server.sh
