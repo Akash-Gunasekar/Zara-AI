@@ -1,0 +1,45 @@
+# Free-tier Render Blueprint (no payment method needed). The web service idles after ~15 minutes
+# without traffic (the keep-alive workflow pings it), has no persistent disk, and Render's free
+# Postgres expires after 30 days. For always-on production use render.yaml instead.
+databases:
+  - name: zara-db
+    databaseName: zara
+    user: zara
+    plan: free
+    postgresMajorVersion: "16"
+    # Reachable only from services on this account's private network.
+    ipAllowList: []
+
+services:
+  - type: web
+    name: zara
+    runtime: docker
+    plan: free
+    dockerfilePath: ./infra/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeployTrigger: "off"
+    envVars:
+      - key: OWNER_EMAIL
+        sync: false
+      - key: OWNER_PASSWORD
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: zara-db
+          property: connectionString
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: SCREEN_PROXY_SECRET
+        generateValue: true
+      - key: DATA_DIR
+        value: /tmp/zara-data
+      - key: PORT
+        value: "5173"
+      # The published release the image builds from; pin a vX.Y.Z tag to hold a version.
+      - key: ZARA_IMAGE_TAG
+        value: latest
+      - key: SANDBOX_MAX_COMPUTERS_PER_USER
+        value: "3"
