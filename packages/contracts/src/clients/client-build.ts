@@ -18,7 +18,7 @@ export type MinimumClientBuilds = Partial<Record<ClientKind, string>>;
 
 export const IOS_APP_STORE_URL = "https://apps.apple.com/app/zara/id6801531099";
 export const ANDROID_APK_URL =
-  "https://github.com/akash-gunasekar/zara/releases/download/android/zara.apk";
+  "https://github.com/akash-gunasekar/zara-ai/releases/download/android/zara.apk";
 export const ANDROID_APP_STORE_URL = "https://play.google.com/store/apps/details?id=com.zara.app";
 
 const BUILD_ID = /^\d{14}$/;

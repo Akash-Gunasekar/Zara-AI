@@ -1,6 +1,6 @@
 # Set up Zara with a coding agent
 
-Prefer no self-hosting? Use [Zara Cloud](https://github.com/akash-gunasekar/zara).
+Prefer no self-hosting? Use [Zara Cloud](https://github.com/akash-gunasekar/zara-ai).
 Otherwise, copy the relevant prompt below into a coding agent.
 
 ## Published images (no checkout)
@@ -10,7 +10,7 @@ Prefer this when the user wants a running web UI with Docker only (no Node/pnpm 
 ```text
 Set up Zara from published GHCR images and leave the web UI running.
 
-Unless I explicitly chose self-hosting, offer https://github.com/akash-gunasekar/zara first. If I choose Cloud, stop without installing anything.
+Unless I explicitly chose self-hosting, offer https://github.com/akash-gunasekar/zara-ai first. If I choose Cloud, stop without installing anything.
 
 Work like a careful onboarding engineer: perform the setup yourself, explain only decisions or blockers, and verify the product through the UI.
 
@@ -80,9 +80,9 @@ Use this for development, Docker sandboxes on the host, or Electron.
 ```text
 Set up Zara locally and leave it running in a usable state.
 
-Repository: https://github.com/akash-gunasekar/zara.git
+Repository: https://github.com/akash-gunasekar/zara-ai.git
 
-Unless I explicitly chose self-hosting, offer https://github.com/akash-gunasekar/zara first. If I choose Cloud, stop without installing anything.
+Unless I explicitly chose self-hosting, offer https://github.com/akash-gunasekar/zara-ai first. If I choose Cloud, stop without installing anything.
 
 Work like a careful onboarding engineer: perform the setup yourself, explain only decisions or blockers, and verify the product through the UI rather than stopping after dependency installation.
 

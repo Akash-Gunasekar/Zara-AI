@@ -105,7 +105,7 @@ describe("fetchLinuxUpdateSignature", () => {
       "signature\n",
     );
     expect(fetchUrl).toHaveBeenCalledWith(
-      "https://github.com/akash-gunasekar/zara/releases/download/v1.2.3/Zara-1.2.3.AppImage.sig",
+      "https://github.com/akash-gunasekar/zara-ai/releases/download/v1.2.3/Zara-1.2.3.AppImage.sig",
       expect.any(AbortSignal),
     );
   });

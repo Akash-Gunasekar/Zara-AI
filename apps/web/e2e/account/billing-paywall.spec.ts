@@ -460,7 +460,7 @@ test("an early user whose free period ended can still self-host", async ({ page 
   await page.reload();
   await expect(page.getByRole("link", { name: "self-host" })).toHaveAttribute(
     "href",
-    "https://github.com/akash-gunasekar/zara",
+    "https://github.com/akash-gunasekar/zara-ai",
   );
   await captureScreenshot(page, testInfo, "billing-free-period-ended");
 });

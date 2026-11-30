@@ -82,11 +82,11 @@ describe("eval web", () => {
   it("serves this checkout's docs at the docs URLs the Zara skill links", async () => {
     const web = evalWeb();
     const page = await web.fetch(
-      { url: "https://github.com/akash-gunasekar/zara" },
+      { url: "https://github.com/akash-gunasekar/zara-ai" },
       {} as AdapterContext,
     );
     expect(page.text).toContain("Settings → Billing");
-    const home = await web.fetch({ url: "https://github.com/akash-gunasekar/zara" }, {} as AdapterContext);
+    const home = await web.fetch({ url: "https://github.com/akash-gunasekar/zara-ai" }, {} as AdapterContext);
     expect(home.text).not.toBe(web.fetchResult.text);
     const other = await web.fetch({ url: "https://example.test/x" }, {} as AdapterContext);
     expect(other.text).toBe(web.fetchResult.text);

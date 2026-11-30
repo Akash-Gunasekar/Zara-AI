@@ -3,7 +3,7 @@ import { MCP_OAUTH_REDIRECT_MISMATCH } from "@zara/contracts";
 /** Only reviewed, public documentation links belong here; never use URLs from an error body. */
 const ERROR_GUIDES: Readonly<Record<string, string>> = {
   [MCP_OAUTH_REDIRECT_MISMATCH]:
-    "https://github.com/akash-gunasekar/zara",
+    "https://github.com/akash-gunasekar/zara-ai",
 };
 
 /** The `code` an error or response body carries, if any. */

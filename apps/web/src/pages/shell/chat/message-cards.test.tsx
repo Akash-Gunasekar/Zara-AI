@@ -272,7 +272,7 @@ it("links OAuth failures in chat to the shared recovery guide without approving 
     );
     await act(async () => host.querySelector("button")?.click());
     expect(host.querySelector('[role="alert"] a')?.getAttribute("href")).toBe(
-      "https://github.com/akash-gunasekar/zara",
+      "https://github.com/akash-gunasekar/zara-ai",
     );
     expect(calls.approve.mock.calls).toHaveLength(approvalsBefore);
     expect(host.querySelector("button")?.disabled).toBe(false);

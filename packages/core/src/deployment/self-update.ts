@@ -1,5 +1,5 @@
 /** The repository a stock Zara deployment tracks. */
-export const OFFICIAL_REPO_URL = "https://github.com/akash-gunasekar/zara";
+export const OFFICIAL_REPO_URL = "https://github.com/akash-gunasekar/zara-ai";
 /**
  * The same repository under the organization it is moving to. GitHub redirects the old address, so
  * an install cloned from either one tracks the official repository and pulls its published images.
@@ -84,7 +84,7 @@ function normalizeRepoPath(raw: string): string | null {
   return segments.join("/");
 }
 
-/** `github.com/akash-gunasekar/zara` for every spelling of the same remote, for comparison only. */
+/** `github.com/akash-gunasekar/zara-ai` for every spelling of the same remote, for comparison only. */
 export function repoIdentity(url: string): string | null {
   const normalized = normalizeRepoUrl(url);
   if ("error" in normalized) return null;

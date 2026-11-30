@@ -491,7 +491,7 @@ describe("scheduled release state and recovery", () => {
     const response = await subject.app.request("/apply", {
       method: "POST",
       headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-      body: JSON.stringify({ repoUrl: "https://github.com/akash-gunasekar/zara", branch: "main" }),
+      body: JSON.stringify({ repoUrl: "https://github.com/akash-gunasekar/zara-ai", branch: "main" }),
     });
     expect(response.status).toBe(400);
     expect(await response.text()).toContain("Could not verify the supervisor's computer image");
@@ -730,7 +730,7 @@ describe("scheduled release state and recovery", () => {
     const result = await subject.app.request("/apply", {
       method: "POST",
       headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-      body: JSON.stringify({ repoUrl: "https://github.com/akash-gunasekar/zara", branch: "main" }),
+      body: JSON.stringify({ repoUrl: "https://github.com/akash-gunasekar/zara-ai", branch: "main" }),
     });
     await expect(result.json()).resolves.toMatchObject({ ok: false, restart: "not-required" });
     expect(
@@ -756,7 +756,7 @@ describe("scheduled release state and recovery", () => {
     const applied = await subject.app.request("/apply", {
       method: "POST",
       headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-      body: JSON.stringify({ repoUrl: "https://github.com/akash-gunasekar/zara", branch: "main" }),
+      body: JSON.stringify({ repoUrl: "https://github.com/akash-gunasekar/zara-ai", branch: "main" }),
     });
     await expect(applied.json()).resolves.toMatchObject({ ok: true });
     expect(await subject.env()).toContain(`ZARA_COMPUTER_IMAGE_TAG_PREVIOUS=${cachedOlder}\n`);

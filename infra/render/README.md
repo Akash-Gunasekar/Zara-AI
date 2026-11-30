@@ -4,7 +4,7 @@ The Blueprint in [`render.yaml`](../../render.yaml) runs Zara on one Render web 
 
 ## Deploy
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/akash-gunasekar/zara)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/akash-gunasekar/zara-ai)
 
 1. Open the Blueprint. Enter your email in `OWNER_EMAIL`.
 2. Wait for the first build and deploy to finish. Open the service's `onrender.com` address.

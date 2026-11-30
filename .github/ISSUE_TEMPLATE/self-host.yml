@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        For **security vulnerabilities**, email [security@zara.example](mailto:security@zara.example). See [SECURITY.md](https://github.com/akash-gunasekar/zara/blob/main/SECURITY.md).
+        For **security vulnerabilities**, email [security@zara.example](mailto:security@zara.example). See [SECURITY.md](https://github.com/akash-gunasekar/zara-ai/blob/main/SECURITY.md).
 
-        Setup steps are in [README.md](https://github.com/akash-gunasekar/zara/blob/main/README.md). Do not paste `.env` contents or API keys.
+        Setup steps are in [README.md](https://github.com/akash-gunasekar/zara-ai/blob/main/README.md). Do not paste `.env` contents or API keys.
 
   - type: dropdown
     id: step

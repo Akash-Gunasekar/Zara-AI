@@ -3,7 +3,7 @@
 [English](../self-host.md) | ไทย
 
 รัน API, worker, เว็บแอป, ฐานข้อมูล และ computer ของ bot บนเครื่องที่คุณควบคุม
-ดูการเปรียบเทียบกับ AI agent แบบ self-host ตัวอื่นได้ที่หน้า [self-hosted AI agent](https://github.com/akash-gunasekar/zara)
+ดูการเปรียบเทียบกับ AI agent แบบ self-host ตัวอื่นได้ที่หน้า [self-hosted AI agent](https://github.com/akash-gunasekar/zara-ai)
 
 ผลิตภัณฑ์ส่วนที่ต้องลงชื่อเข้าใช้ประกอบด้วย API ที่รันตลอดเวลา, Graphile Worker, Postgres และ computer provider (Docker supervisor, E2B, Daytona, CreateOS หรือ Boat) ไม่ใช่เว็บไซต์ static ส่วนเว็บไซต์การตลาดใน `apps/www` โฮสต์แยกได้
 
@@ -73,7 +73,7 @@ volume `secrets` เก็บ `ENCRYPTION_KEY` จึงต้องสำรอ
 
 ## แพลตฟอร์มโฮสติ้ง
 
-ถ้าต้องการรัน Zara โดยไม่ต้องดูแลเซิร์ฟเวอร์ ให้ [deploy บน Railway](https://railway.com/new/template/zara-template) ([คู่มือการตั้งค่า](../../infra/railway/README.md)) หรือ [deploy ไปที่ Render](https://render.com/deploy?repo=https://github.com/akash-gunasekar/zara) ([คู่มือการตั้งค่า](../../infra/render/README.md))
+ถ้าต้องการรัน Zara โดยไม่ต้องดูแลเซิร์ฟเวอร์ ให้ [deploy บน Railway](https://railway.com/new/template/zara-template) ([คู่มือการตั้งค่า](../../infra/railway/README.md)) หรือ [deploy ไปที่ Render](https://render.com/deploy?repo=https://github.com/akash-gunasekar/zara-ai) ([คู่มือการตั้งค่า](../../infra/render/README.md))
 
 ## VPS ใดก็ได้: วาง user data
 
@@ -174,7 +174,7 @@ node dist/cli/admin.js billing refund person@example.test EXAMPLE-0001 --confirm
 
 ## รายงานปัญหา
 
-แนบรายงาน diagnostics ไปกับ [issue ของ self-host](https://github.com/akash-gunasekar/zara/issues/new?template=self-host.yml):
+แนบรายงาน diagnostics ไปกับ [issue ของ self-host](https://github.com/akash-gunasekar/zara-ai/issues/new?template=self-host.yml):
 
 ```bash
 docker compose -f docker-compose.images.yml exec api node dist/cli/diagnostics.js

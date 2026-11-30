@@ -14,7 +14,7 @@ import {
 describe("normalizeRepoUrl", () => {
   it("accepts the official repository and https forks", () => {
     expect(normalizeRepoUrl(OFFICIAL_REPO_URL)).toEqual({
-      url: "https://github.com/akash-gunasekar/zara",
+      url: "https://github.com/akash-gunasekar/zara-ai",
     });
     expect(normalizeRepoUrl("  https://github.com/me/zara.git/  ")).toEqual({
       url: "https://github.com/me/zara.git",
@@ -65,11 +65,11 @@ describe("normalizeRepoUrl", () => {
 
 describe("repoIdentity", () => {
   it("treats every spelling of the same remote as one repository", () => {
-    const identity = "github.com/akash-gunasekar/zara";
-    expect(repoIdentity("https://github.com/akash-gunasekar/zara")).toBe(identity);
-    expect(repoIdentity("https://github.com/akash-gunasekar/zara.git")).toBe(identity);
+    const identity = "github.com/akash-gunasekar/zara-ai";
+    expect(repoIdentity("https://github.com/akash-gunasekar/zara-ai")).toBe(identity);
+    expect(repoIdentity("https://github.com/akash-gunasekar/zara-ai.git")).toBe(identity);
     expect(repoIdentity("git@github.com:akash-gunasekar/zara-ai.git")).toBe(identity);
-    expect(repoIdentity("ssh://git@github.com/Elie222/Zara")).toBe(identity);
+    expect(repoIdentity("ssh://git@github.com/Akash-Gunasekar/Zara-AI")).toBe(identity);
     expect(repoIdentity("not a url")).toBeNull();
   });
 

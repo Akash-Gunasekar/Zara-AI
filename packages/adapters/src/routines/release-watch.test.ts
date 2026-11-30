@@ -30,7 +30,7 @@ describe("release-watch diagnosis", () => {
 
     const good = assessReleaseWatchRoutinePrompt(
       [
-        "Daily: use GITHUB_LIST_RELEASES for owner elie222 repo zara.",
+        "Daily: use GITHUB_LIST_RELEASES for owner akash-gunasekar repo zara-ai.",
         "Summarize new release tags and capability notes from release bodies.",
         "Prefer the GitHub plugin tools; do not browse or Bing-search.",
       ].join(" "),

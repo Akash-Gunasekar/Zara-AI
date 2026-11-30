@@ -373,7 +373,7 @@ fetch("http://127.0.0.1:7092/rollback", {
 
 For a manual stable update using the second command, change the path to `/apply` and add
 `"content-type": "application/json"` to its headers and
-`body: JSON.stringify({repoUrl: "https://github.com/akash-gunasekar/zara", branch: "main"})` to its
+`body: JSON.stringify({repoUrl: "https://github.com/akash-gunasekar/zara-ai", branch: "main"})` to its
 fetch options. The official repository still selects stable releases; `main` here does not select
 a main-build image. Keep the updater profile running with an interval of `0` to use only these
 manual controls. Operator-initiated `/apply` does not use the scheduler's stable-source gate,

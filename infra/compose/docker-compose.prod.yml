@@ -420,7 +420,7 @@ services:
     profiles: [pitr]
     # Tagged with a hash of Dockerfile.pitr, pitr-agent.sh, and apt-security.sh, so a deploy
     # builds it once per change instead of on every run (compose-service.test.ts checks the hash).
-    image: zara-pitr:01b2ca5aac855fdd
+    image: zara-pitr:fbb23e8fe7ebd85e
     build:
       context: .
       dockerfile: Dockerfile.pitr
@@ -575,9 +575,6 @@ services:
       PRIVACY_POLICY_URL:
       INBOUND_EMAIL_SECRET:
       EXPERIMENTS:
-      STRIPE_SECRET_KEY:
-      STRIPE_WEBHOOK_SECRET:
-      STRIPE_PRICE_ID:
       DUB_API_KEY:
       CRISP_WEBSITE_ID:
       INTEGRATIONS_CATALOG_URL:

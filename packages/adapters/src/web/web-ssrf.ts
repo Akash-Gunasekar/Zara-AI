@@ -17,7 +17,7 @@ import { fetchPairedWithDispatcher } from "../network/undici-fetch.js";
 const DEFAULT_TIMEOUT_MS = 15_000;
 const DEFAULT_MAX_BYTES = 5 * 1024 * 1024;
 const MAX_REDIRECTS = 5;
-const DEFAULT_USER_AGENT = "Zara/0.1 (+https://github.com/akash-gunasekar/zara)";
+const DEFAULT_USER_AGENT = "Zara/0.1 (+https://github.com/akash-gunasekar/zara-ai)";
 
 export type { ResolveHostname } from "../network/network-address.js";
 

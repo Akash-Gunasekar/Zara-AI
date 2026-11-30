@@ -19,7 +19,7 @@ export function openRouterInferenceFetch(fetcher: typeof fetch, userId?: string)
           ? input.headers
           : undefined,
     );
-    headers.set("HTTP-Referer", "https://github.com/akash-gunasekar/zara");
+    headers.set("HTTP-Referer", "https://github.com/akash-gunasekar/zara-ai");
     headers.set("X-OpenRouter-Title", "Zara");
     const body = init?.body ?? (input instanceof Request ? await input.clone().text() : undefined);
     if (typeof body !== "string") throw new Error("OpenRouter inference requires a JSON body");

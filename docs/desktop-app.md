@@ -5,7 +5,7 @@ everything on your own computer.
 
 ## Install
 
-Download it from [zara.example](https://github.com/akash-gunasekar/zara). The Linux AppImage needs FUSE 2.
+Download it from [zara.example](https://github.com/akash-gunasekar/zara-ai). The Linux AppImage needs FUSE 2.
 
 ## Choose a server
 

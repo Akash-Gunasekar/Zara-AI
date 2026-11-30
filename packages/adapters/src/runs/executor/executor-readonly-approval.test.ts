@@ -3670,13 +3670,13 @@ describe("outbound destinations", () => {
     f.setCalls([
       {
         name: "web_fetch",
-        args: { url: "https://github.com/akash-gunasekar/zara" },
+        args: { url: "https://github.com/akash-gunasekar/zara-ai" },
         executionId: "call-1",
       },
-      { name: "web_fetch", args: { url: "https://github.com/akash-gunasekar/zara" }, executionId: "call-2" },
+      { name: "web_fetch", args: { url: "https://github.com/akash-gunasekar/zara-ai" }, executionId: "call-2" },
     ]);
     await f.run();
-    expect(f.fetchedUrls).toEqual(["https://github.com/akash-gunasekar/zara"]);
+    expect(f.fetchedUrls).toEqual(["https://github.com/akash-gunasekar/zara-ai"]);
     expect(isApprovalPausedResult(f.results[1])).toBe(true);
   });
 

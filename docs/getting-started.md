@@ -5,7 +5,7 @@ computer, and keeps working on the web, desktop, and mobile apps.
 
 ## Start with your first bot
 
-1. Sign in at [app.zara.example](https://github.com/akash-gunasekar/zara), or run your own instance with the
+1. Sign in at [app.zara.example](https://github.com/akash-gunasekar/zara-ai), or run your own instance with the
    [self-hosting guide](./self-host.md).
 2. When you set up a new account, Zara creates your first bot, **Chief**. On the web and
    desktop, Chief's chat opens automatically. On mobile, tap **Chief** in the bot list. If

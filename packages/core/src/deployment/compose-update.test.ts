@@ -637,10 +637,10 @@ describe("managed env assignments", () => {
 describe("sidecar boundary validation", () => {
   it("normalizes a request the API already validated", () => {
     expect(
-      validateUpdateRequest({ repoUrl: "https://github.com/akash-gunasekar/zara.git", branch: " main " }),
+      validateUpdateRequest({ repoUrl: "https://github.com/akash-gunasekar/zara-ai.git", branch: " main " }),
     ).toEqual({
       request: {
-        repoUrl: "https://github.com/akash-gunasekar/zara.git",
+        repoUrl: "https://github.com/akash-gunasekar/zara-ai.git",
         branch: "main",
         official: true,
       },

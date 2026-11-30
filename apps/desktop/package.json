@@ -152,8 +152,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "elie222",
-        "repo": "zara"
+        "owner": "akash-gunasekar",
+        "repo": "zara-ai"
       }
     ]
   }

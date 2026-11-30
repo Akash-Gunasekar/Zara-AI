@@ -67,7 +67,7 @@ import { confirmUnsentSendLoss } from "../lib/thread/send/unsent-send-warning";
 type Amount = (typeof MODEL_CREDIT_AMOUNTS)[number];
 type SymbolName = ComponentProps<typeof NativeSymbol>["android"];
 
-const TERMS_URL = "https://github.com/akash-gunasekar/zara";
+const TERMS_URL = "https://github.com/akash-gunasekar/zara-ai";
 
 // Bots carry the app's only colour, so the paywall's colour is a small crew of them.
 const CREW = [

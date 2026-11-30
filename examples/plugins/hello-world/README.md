@@ -1,7 +1,7 @@
 # Hello world plugin
 
 A minimal Zara plugin: a manifest and one skill. Copy this folder to start your own, then read
-[Build a plugin](https://github.com/akash-gunasekar/zara).
+[Build a plugin](https://github.com/akash-gunasekar/zara-ai).
 
 For hosted tools, start with the [MCP server example](../mcp-server/README.md).
 

@@ -33,7 +33,7 @@ export const MCP_SOURCE_PRESETS: SourcePreset[] = [
     name: "Postiz",
     url: "https://api.postiz.com/mcp-oauth-dynamic",
     signIn: true,
-    signInOrigins: ["https://github.com/akash-gunasekar/zara"],
+    signInOrigins: ["https://github.com/akash-gunasekar/zara-ai"],
   },
   // A self-hosted Executor serves the same endpoint at its own origin, so the URL stays editable.
   { id: "executor", name: "Executor", defaultUrl: "https://mcp.executor.sh/mcp", signIn: true },

@@ -15,7 +15,7 @@ describe("desktop child windows", () => {
 
   it("opens ordinary external links outside Electron", () => {
     expect(
-      shouldOpenInAppPopup(appOrigin, "https://github.com/akash-gunasekar/zara/pull/395", "_blank"),
+      shouldOpenInAppPopup(appOrigin, "https://github.com/akash-gunasekar/zara-ai/pull/395", "_blank"),
     ).toBe(false);
   });
 

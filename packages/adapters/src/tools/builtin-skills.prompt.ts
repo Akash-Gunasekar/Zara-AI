@@ -1,40 +1,40 @@
 import { buildSkillMd } from "@zara/core";
 
 const ZARA_DOCS: ReadonlyArray<readonly [topics: string, url: string]> = [
-  ["Getting started, first bot, what Zara does", "https://github.com/akash-gunasekar/zara"],
+  ["Getting started, first bot, what Zara does", "https://github.com/akash-gunasekar/zara-ai"],
   [
     "Creating bots, chatting, bot settings, sidebar, search",
-    "https://github.com/akash-gunasekar/zara",
+    "https://github.com/akash-gunasekar/zara-ai",
   ],
   [
     "Importing an OpenClaw, Hermes, Grok Bot or ChatGPT agent",
-    "https://github.com/akash-gunasekar/zara",
+    "https://github.com/akash-gunasekar/zara-ai",
   ],
   [
     "Connecting apps and integrations (Gmail, GitHub, MCP tools)",
-    "https://github.com/akash-gunasekar/zara",
+    "https://github.com/akash-gunasekar/zara-ai",
   ],
-  ["Slack, Telegram, WhatsApp and other chat apps", "https://github.com/akash-gunasekar/zara"],
-  ["Routines, schedules and triggers", "https://github.com/akash-gunasekar/zara"],
-  ["The bot's computer, files, using your own computer", "https://github.com/akash-gunasekar/zara"],
-  ["Memory", "https://github.com/akash-gunasekar/zara"],
-  ["Skills", "https://github.com/akash-gunasekar/zara"],
-  ["Approvals, Allow and Block lists", "https://github.com/akash-gunasekar/zara"],
-  ["Group chats, bots working together, subagents", "https://github.com/akash-gunasekar/zara"],
-  ["Voice, calls, spoken replies", "https://github.com/akash-gunasekar/zara"],
-  ["Models, providers, API keys, fallbacks, usage", "https://github.com/akash-gunasekar/zara"],
-  ["Spaces", "https://github.com/akash-gunasekar/zara"],
-  ["Saved credentials and website logins", "https://github.com/akash-gunasekar/zara"],
+  ["Slack, Telegram, WhatsApp and other chat apps", "https://github.com/akash-gunasekar/zara-ai"],
+  ["Routines, schedules and triggers", "https://github.com/akash-gunasekar/zara-ai"],
+  ["The bot's computer, files, using your own computer", "https://github.com/akash-gunasekar/zara-ai"],
+  ["Memory", "https://github.com/akash-gunasekar/zara-ai"],
+  ["Skills", "https://github.com/akash-gunasekar/zara-ai"],
+  ["Approvals, Allow and Block lists", "https://github.com/akash-gunasekar/zara-ai"],
+  ["Group chats, bots working together, subagents", "https://github.com/akash-gunasekar/zara-ai"],
+  ["Voice, calls, spoken replies", "https://github.com/akash-gunasekar/zara-ai"],
+  ["Models, providers, API keys, fallbacks, usage", "https://github.com/akash-gunasekar/zara-ai"],
+  ["Spaces", "https://github.com/akash-gunasekar/zara-ai"],
+  ["Saved credentials and website logins", "https://github.com/akash-gunasekar/zara-ai"],
   [
     "Account, preferences, data export, credits, plans, billing",
-    "https://github.com/akash-gunasekar/zara",
+    "https://github.com/akash-gunasekar/zara-ai",
   ],
-  ["Desktop app", "https://github.com/akash-gunasekar/zara"],
-  ["Mobile app", "https://github.com/akash-gunasekar/zara"],
-  ["Bots that create and manage bots", "https://github.com/akash-gunasekar/zara"],
-  ["Building a plugin", "https://github.com/akash-gunasekar/zara"],
-  ["Self-hosting", "https://github.com/akash-gunasekar/zara"],
-  ["Self-hosted server configuration", "https://github.com/akash-gunasekar/zara"],
+  ["Desktop app", "https://github.com/akash-gunasekar/zara-ai"],
+  ["Mobile app", "https://github.com/akash-gunasekar/zara-ai"],
+  ["Bots that create and manage bots", "https://github.com/akash-gunasekar/zara-ai"],
+  ["Building a plugin", "https://github.com/akash-gunasekar/zara-ai"],
+  ["Self-hosting", "https://github.com/akash-gunasekar/zara-ai"],
+  ["Self-hosted server configuration", "https://github.com/akash-gunasekar/zara-ai"],
 ];
 
 /** Fixed URLs, so fetching one can't carry anything out of a run. */
@@ -68,7 +68,7 @@ const SKILLS: Array<{ name: string; description: string; body: string }> = [
 
 ${ZARA_DOCS.map(([topics, url]) => `- ${topics}: ${url}`).join("\n")}
 
-Zara is open source; its code is at github.com/akash-gunasekar/zara.`,
+Zara is open source; its code is at github.com/akash-gunasekar/zara-ai.`,
   },
 ];
 

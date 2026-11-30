@@ -7,7 +7,7 @@
   "description": "Hand work to your Zara bots from a terminal or script.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/akash-gunasekar/zara.git",
+    "url": "git+https://github.com/akash-gunasekar/zara-ai.git",
     "directory": "apps/cli"
   },
   "engines": {

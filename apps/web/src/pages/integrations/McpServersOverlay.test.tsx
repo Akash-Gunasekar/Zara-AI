@@ -863,7 +863,7 @@ it("links callback mismatches in MCP settings to the shared recovery guide", asy
     await vi.waitFor(() => expect(connectButton()).toBeDefined());
     await act(async () => connectButton()?.click());
     expect(host.querySelector('[role="alert"] a')?.getAttribute("href")).toBe(
-      "https://github.com/akash-gunasekar/zara",
+      "https://github.com/akash-gunasekar/zara-ai",
     );
     expect(connectButton()?.disabled).toBe(false);
   } finally {

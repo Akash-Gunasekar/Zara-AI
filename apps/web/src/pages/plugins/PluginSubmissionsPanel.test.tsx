@@ -161,13 +161,13 @@ it("shows the page a claim is for", async () => {
     );
   });
   await vi.waitFor(() => {
-    if (!container.querySelector('a[href="https://github.com/akash-gunasekar/zara"]'))
+    if (!container.querySelector('a[href="https://github.com/akash-gunasekar/zara-ai"]'))
       throw new Error("Loading");
   });
   const row = container.querySelector('[data-testid="plugin-submission"]');
   const links = [...(row?.querySelectorAll("a") ?? [])].map((link) => link.getAttribute("href"));
   expect(links).toEqual([
-    "https://github.com/akash-gunasekar/zara",
+    "https://github.com/akash-gunasekar/zara-ai",
     submission.website,
     "mailto:owner@notes.example.test",
   ]);

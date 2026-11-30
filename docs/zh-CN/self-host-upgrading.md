@@ -203,7 +203,7 @@ Fork 构建失败也会恢复更新前的分支与提交。数据库迁移不会
 
 ## 定时稳定版更新 {#scheduled-stable-updates}
 
-> **说明：** 以下能力在合并 [PR #5042](https://github.com/akash-gunasekar/zara/pull/5042) 后与英文版一致；合并前仓库可能尚无 `ZARA_AUTO_UPDATE_INTERVAL_HOURS` 等配置项。
+> **说明：** 以下能力在合并 [PR #5042](https://github.com/akash-gunasekar/zara-ai/pull/5042) 后与英文版一致；合并前仓库可能尚无 `ZARA_AUTO_UPDATE_INTERVAL_HOURS` 等配置项。
 
 生产 Compose 与无需检出的 `docker-compose.images.yml` 均提供可选的 `updater` profile。**仅启动 profile 不会启用定时调度**；
 它会授予 root 等价的 Docker 访问权限，除非需要更新工具，否则保持关闭。

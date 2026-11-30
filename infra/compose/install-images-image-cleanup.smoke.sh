@@ -17,7 +17,7 @@ log="${STUB_DOCKER_LOG:?}"
 printf 'docker %s\n' "$*" >> "$log"
 if [[ "${1:-}" == image && "${2:-}" == inspect ]]; then
   case "${!#}" in
-    ghcr.io/akash-gunasekar/zara-ai/*) echo https://github.com/akash-gunasekar/zara ;;
+    ghcr.io/akash-gunasekar/zara-ai/*) echo https://github.com/akash-gunasekar/zara-ai ;;
     registry.example.com:5000/zara-fork/*) echo https://github.com/example/zara-fork ;;
     missing:*) echo "No such image" >&2; exit 1 ;;
     *) echo ;;
@@ -68,7 +68,7 @@ run_install() {
 setup_work "$tmp/ok"
 run_install "$tmp/ok" >/dev/null 2>&1 || fail "install failed"
 pruned="$(sed -n 's/^docker image prune //p' "$tmp/ok/docker.log" | sort | tr '\n' ' ')"
-expected="--force --filter label=org.opencontainers.image.source=https://github.com/akash-gunasekar/zara --force --filter label=org.opencontainers.image.source=https://github.com/example/zara-fork "
+expected="--force --filter label=org.opencontainers.image.source=https://github.com/akash-gunasekar/zara-ai --force --filter label=org.opencontainers.image.source=https://github.com/example/zara-fork "
 [[ "$pruned" == "$expected" ]] || fail "pruned [$pruned], expected [$expected]"
 ! grep -q '^docker image rm' "$tmp/ok/docker.log" || fail "images were removed one by one instead of pruned by origin"
 

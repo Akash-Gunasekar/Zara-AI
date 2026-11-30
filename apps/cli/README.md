@@ -1,6 +1,6 @@
 # Zara CLI
 
-Chat with your [Zara](https://github.com/akash-gunasekar/zara) bots and delegate tasks from a terminal or script.
+Chat with your [Zara](https://github.com/akash-gunasekar/zara-ai) bots and delegate tasks from a terminal or script.
 
 ## Install
 
@@ -39,5 +39,5 @@ chat, or task commands for machine-readable output. For scripts, set
 `ZARA_URL` and `ZARA_API_KEY` to override the saved login.
 
 Run `zara --help` for command options. See the
-[Zara API documentation](https://github.com/akash-gunasekar/zara/blob/main/docs/bot-api.md)
+[Zara API documentation](https://github.com/akash-gunasekar/zara-ai/blob/main/docs/bot-api.md)
 for more on authentication, tasks, and callbacks.

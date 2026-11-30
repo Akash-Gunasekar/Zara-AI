@@ -49,7 +49,7 @@ describe("self-hosted support offer", () => {
     expect(native.alert).toHaveBeenCalledTimes(1);
 
     buttons()[1]?.onPress?.();
-    expect(native.openUrl).toHaveBeenCalledWith("https://github.com/akash-gunasekar/zara");
+    expect(native.openUrl).toHaveBeenCalledWith("https://github.com/akash-gunasekar/zara-ai");
 
     resetSelfHostedSupportForTests();
     await offerSelfHostedSupportOnce(() => true);

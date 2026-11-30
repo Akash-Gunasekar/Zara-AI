@@ -8,8 +8,8 @@ import { openExternalUrl } from "../platform/open-url";
 
 const ASKED_KEY = "zara.self-hosted-support-asked";
 // Redirects on the website, so the payment pages can change without an app release.
-const SUPPORTER_URL = "https://github.com/akash-gunasekar/zara";
-const PRIORITY_SUPPORT_URL = "https://github.com/akash-gunasekar/zara";
+const SUPPORTER_URL = "https://github.com/akash-gunasekar/zara-ai";
+const PRIORITY_SUPPORT_URL = "https://github.com/akash-gunasekar/zara-ai";
 
 let asked = false;
 

@@ -641,7 +641,7 @@ describe("graphical computer spec", () => {
     expect(isRegistryQualifiedImage("localhost/zara/computer:local")).toBe(true);
     expect(isRegistryQualifiedImage("docker.io/zara/computer:edge")).toBe(true);
     expect(isRegistryQualifiedImage("Registry/zara/computer:edge")).toBe(true);
-    expect(isRegistryQualifiedImage("rakazO/computer:edge")).toBe(true);
+    expect(isRegistryQualifiedImage("zarA/computer:edge")).toBe(true);
     expect(isRegistryQualifiedImage("zara/computer:local")).toBe(false);
     expect(isRegistryQualifiedImage("zara/computer@sha256:0123")).toBe(false);
     expect(isRegistryQualifiedImage("computer:local")).toBe(false);

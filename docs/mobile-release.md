@@ -115,7 +115,7 @@ project's managed keystore, and replaces the rolling `android` GitHub release,
 so the download link stays the same:
 
 ```text
-https://github.com/akash-gunasekar/zara/releases/download/android/zara.apk
+https://github.com/akash-gunasekar/zara-ai/releases/download/android/zara.apk
 ```
 
 The APK uses the production update channel, so JavaScript changes reach it

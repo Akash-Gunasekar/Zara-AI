@@ -8,9 +8,9 @@ import { emailCopy } from "./email-copy/deployment-copy.js";
 const APPS: Readonly<Record<string, string>> = {
   iPhone: IOS_APP_STORE_URL,
   Android: ANDROID_APP_STORE_URL,
-  Mac: "https://github.com/akash-gunasekar/zara",
-  Windows: "https://github.com/akash-gunasekar/zara",
-  Linux: "https://github.com/akash-gunasekar/zara",
+  Mac: "https://github.com/akash-gunasekar/zara-ai",
+  Windows: "https://github.com/akash-gunasekar/zara-ai",
+  Linux: "https://github.com/akash-gunasekar/zara-ai",
 };
 
 const stepStyle = { margin: "20px 0 4px" };
@@ -66,7 +66,7 @@ export function welcomeEmail(
       <Text style={{ marginTop: 0 }}>
         {withNodes(copy("star"), {
           star: (
-            <Link href="https://github.com/akash-gunasekar/zara" style={linkStyle}>
+            <Link href="https://github.com/akash-gunasekar/zara-ai" style={linkStyle}>
               {copy("starLink")}
             </Link>
           ),
@@ -76,6 +76,6 @@ export function welcomeEmail(
       <Text>{copy("signature")}</Text>
     </>,
     unsubscribeUrl,
-    { src: "https://github.com/akash-gunasekar/zara", alt: "Zara" },
+    { src: "https://github.com/akash-gunasekar/zara-ai", alt: "Zara" },
   );
 }

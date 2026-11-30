@@ -70,7 +70,7 @@ plan:
 
 Both plans come in monthly or yearly, and include monthly hours on your bots' computers.
 **Settings → Billing** shows your plan, when it renews and the computer hours left. Choose
-**Manage** to change it. See [pricing](https://github.com/akash-gunasekar/zara) for current plans.
+**Manage** to change it. See [pricing](https://github.com/akash-gunasekar/zara-ai) for current plans.
 
 Cloud computers start at Standard size. On plans that offer larger sizes, the account owner can
 choose a size for each computer in **Settings → Computers → Cloud computers**. The change applies

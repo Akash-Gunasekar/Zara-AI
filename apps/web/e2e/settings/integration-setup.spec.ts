@@ -67,7 +67,7 @@ test("ordinary accounts can add personal MCP connections without server setup", 
   await expect(page.getByRole("alert")).toContainText(message);
   await expect(page.getByRole("link", { name: "Troubleshoot", exact: true })).toHaveAttribute(
     "href",
-    "https://github.com/akash-gunasekar/zara",
+    "https://github.com/akash-gunasekar/zara-ai",
   );
   await captureScreenshot(page, testInfo, "personal-mcp-callback-mismatch");
   await page.unroute("**/rpc/mcp/servers/connect");

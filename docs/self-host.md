@@ -1,7 +1,7 @@
 # Self-hosting Zara
 
 Run the API, worker, web app, database and bot computers on a machine you control.
-Other self-hosted AI agents are compared on the [self-hosted AI agent](https://github.com/akash-gunasekar/zara) page.
+Other self-hosted AI agents are compared on the [self-hosted AI agent](https://github.com/akash-gunasekar/zara-ai) page.
 
 The signed-in product is a long-running API, a Graphile Worker, Postgres, and a computer provider (Docker supervisor, E2B, Daytona, CreateOS, or Boat). It is not a static site. The marketing site in `apps/www` can be hosted separately.
 
@@ -120,7 +120,7 @@ If the installer, Compose downloads, or image pulls are blocked, use the
 
 To run Zara without managing a server, [deploy on Railway](https://railway.com/new/template/zara-template)
 ([setup guide](../infra/railway/README.md)) or
-[deploy to Render](https://render.com/deploy?repo=https://github.com/akash-gunasekar/zara)
+[deploy to Render](https://render.com/deploy?repo=https://github.com/akash-gunasekar/zara-ai)
 ([setup guide](../infra/render/README.md)).
 
 ## Any VPS: paste user data
@@ -272,7 +272,7 @@ node dist/cli/admin.js billing refund person@example.test EXAMPLE-0001 --confirm
 
 ## Reporting a problem
 
-Attach a diagnostics report to a [self-host issue](https://github.com/akash-gunasekar/zara/issues/new?template=self-host.yml):
+Attach a diagnostics report to a [self-host issue](https://github.com/akash-gunasekar/zara-ai/issues/new?template=self-host.yml):
 
 ```bash
 docker compose -f docker-compose.images.yml exec api node dist/cli/diagnostics.js

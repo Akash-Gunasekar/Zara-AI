@@ -98,7 +98,7 @@ https://raw.githubusercontent.com/akash-gunasekar/zara-ai/main/infra/compose/doc
 
 ## 托管平台
 
-如果不想自己管理服务器，可以[部署到 Railway](https://railway.com/new/template/zara-template)（[设置指南（英文）](../../infra/railway/README.md)）或[部署到 Render](https://render.com/deploy?repo=https://github.com/akash-gunasekar/zara)（[设置指南（英文）](../../infra/render/README.md)）。
+如果不想自己管理服务器，可以[部署到 Railway](https://railway.com/new/template/zara-template)（[设置指南（英文）](../../infra/railway/README.md)）或[部署到 Render](https://render.com/deploy?repo=https://github.com/akash-gunasekar/zara-ai)（[设置指南（英文）](../../infra/render/README.md)）。
 
 ## 任意 VPS：粘贴 user data
 
@@ -216,7 +216,7 @@ node dist/cli/admin.js billing refund person@example.test EXAMPLE-0001 --confirm
 
 ## 报告问题
 
-镜像版可以生成诊断报告，附到[自托管问题](https://github.com/akash-gunasekar/zara/issues/new?template=self-host.yml)中：
+镜像版可以生成诊断报告，附到[自托管问题](https://github.com/akash-gunasekar/zara-ai/issues/new?template=self-host.yml)中：
 
 ```bash
 docker compose -f docker-compose.images.yml exec api node dist/cli/diagnostics.js
