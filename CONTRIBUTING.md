@@ -132,6 +132,6 @@ capability config, fixtures, logs, or snapshots; use the encrypted secret store 
 
 | Address                                           | Use for                                               |
 | ------------------------------------------------- | ----------------------------------------------------- |
-| [security@zara.example](mailto:security@zara.example) | Vulnerabilities only — see [SECURITY.md](SECURITY.md) |
-| [support@zara.example](mailto:support@zara.example)   | User and support questions                            |
-| [elie@zara.example](mailto:elie@zara.example)         | Maintainer                                            |
+| [akashpersonal18@gmail.com](mailto:akashpersonal18@gmail.com) | Vulnerabilities only — see [SECURITY.md](SECURITY.md) |
+| [akashpersonal18@gmail.com](mailto:akashpersonal18@gmail.com)   | User and support questions                            |
+| [akashpersonal18@gmail.com](mailto:akashpersonal18@gmail.com)         | Maintainer                                            |

@@ -2,7 +2,7 @@
 
 ## Reporting vulnerabilities
 
-Email **security@zara.example** only. Do not open public GitHub issues for security bugs.
+Email **akashpersonal18@gmail.com** only. Do not open public GitHub issues for security bugs.
 
 Please include:
 
@@ -14,8 +14,8 @@ We will acknowledge your report and work on a fix. Please do not file a public i
 
 ## Other contact
 
-- General support: **support@zara.example**
-- Maintainer: **elie@zara.example**
+- General support: **akashpersonal18@gmail.com**
+- Maintainer: **akashpersonal18@gmail.com**
 
 ## Scope
 
