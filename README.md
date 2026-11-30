@@ -2,9 +2,8 @@
 
 Zara is an open source, self-hosted AI teammate platform: persistent bots with memory, routines,
 group chats, computer/browser use, pages, voice and thousands of app integrations. This is a
-payment-free fork of [elie222/rakazo](https://github.com/elie222/rakazo) (Apache-2.0), rebranded as
-**Zara**. No Stripe, no paywall, no credits: billing stays permanently off unless you set Stripe
-keys yourself, and none are required.
+free, payment-free app: no subscriptions, no paywall, no credits. You bring your own model API key
+(OpenRouter, Claude or OpenAI) and run your own server.
 
 ## Android app (download)
 
@@ -18,17 +17,14 @@ if the file is not there yet).
 
 ## Run the server
 
-**Vercel can't host it.** The Zara server is a long-running Node API plus a background worker that
-needs Postgres and a persistent disk (and Docker for bot computers). Vercel is serverless with no
-persistent disk or long-lived workers, so it only fits a static web frontend. Use one of:
+The mobile app talks to a Zara server (API, worker, Postgres and Docker bot computers). Pick one:
 
 - **Render** (one-click blueprint `render.yaml`, Postgres + disk included) or **Railway**
   (`railway.json`). Both pull the `ghcr.io/akash-gunasekar/zara-ai/app` image built by the
   `server-image` workflow (make the GHCR package public after the first build).
 - Any VPS with Docker (below).
 
-The mobile app talks to the Zara server (API, worker, Postgres, Docker computers). On a machine with
-Docker:
+On a machine with Docker:
 
 ```bash
 git clone https://github.com/Akash-Gunasekar/Zara-AI.git zara && cd zara
@@ -56,5 +52,4 @@ build of the Expo app. Only Android has been packaged here so far.
 
 ## License
 
-Apache-2.0. Derived from Rakazo by its contributors; see `LICENSE` and `NOTICE`. Changes: rebrand to
-Zara, default bot named Zara, new dinosaur icon, Stripe permanently disabled in the server (env keys are ignored), upstream Expo/OTA project detached, self-contained Android build, own GHCR server images.
+Apache-2.0. See `LICENSE` and `NOTICE`.
