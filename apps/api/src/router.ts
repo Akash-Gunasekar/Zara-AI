@@ -167,6 +167,8 @@ export interface RouterDeps {
     publishedInboundOrigin?: string;
     navLinks?: NavLink[];
     adminEmails?: string[];
+    /** Set only on the desktop app's own single-person server. */
+    desktopStackToken?: string;
     creditCodes?: Map<string, CreditCode>;
     /** Labs features this deployment turns on for every account. */
     deploymentLabs?: LabFeature[];
@@ -244,6 +246,7 @@ export function routerEnv(env: AppEnv): RouterDeps["env"] {
     phoneCallRingSeconds: env.phoneCallRingSeconds,
     navLinks: env.navLinks,
     adminEmails: env.adminEmails,
+    desktopStackToken: env.desktopStackToken,
     creditCodes: env.creditCodes,
     maxUploadSizeBytes: env.maxUploadSizeBytes,
     maxAttachmentsPerMessage: env.maxAttachmentsPerMessage,

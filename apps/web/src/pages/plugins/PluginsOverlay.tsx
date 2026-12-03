@@ -35,6 +35,7 @@ import {
 } from "@zara/ui-web";
 import { ChevronDown, ChevronRight, LayoutTemplate, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
+import { IntegrationProviderKeys } from "../../components/integrations/IntegrationProviderKeys";
 import { IntegrationSetup } from "../../components/integrations/IntegrationSetup";
 import type {
   ManagedAppLink,
@@ -667,23 +668,32 @@ export function PluginsOverlay({
               />
             </div>
           ) : (
-            <PluginBrowse
-              browse={browse}
-              state={state}
-              tileContext={tileContext}
-              onOpenPlugin={openPlugin}
-              publicTerm={publicTerm}
-              onSearchPublic={setPublicTerm}
-              onOpenPreset={(preset) => beginSource("mcp", preset)}
-              onOpenMcp={(server) => {
-                if (addedMcpEndpoints(sources, mcpServers).has(server.source)) {
-                  openAddView("manage");
-                  return;
+            <>
+              <IntegrationProviderKeys
+                onSaved={() =>
+                  void refresh().catch((err: unknown) =>
+                    setCatalogError(errorText(err, t`Could not load integrations`)),
+                  )
                 }
-                beginSource("mcp");
-                sourceForm.startFromCatalog("mcp", server.name, server.source, server.auth);
-              }}
-            />
+              />
+              <PluginBrowse
+                browse={browse}
+                state={state}
+                tileContext={tileContext}
+                onOpenPlugin={openPlugin}
+                publicTerm={publicTerm}
+                onSearchPublic={setPublicTerm}
+                onOpenPreset={(preset) => beginSource("mcp", preset)}
+                onOpenMcp={(server) => {
+                  if (addedMcpEndpoints(sources, mcpServers).has(server.source)) {
+                    openAddView("manage");
+                    return;
+                  }
+                  beginSource("mcp");
+                  sourceForm.startFromCatalog("mcp", server.name, server.source, server.auth);
+                }}
+              />
+            </>
           )}
         </div>
       </DialogContent>

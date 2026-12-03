@@ -115,3 +115,23 @@ export async function writeUiLocale(userDataDir: string, locale: string): Promis
 export async function clearSetup(userDataDir: string): Promise<void> {
   await rm(setupFilePath(userDataDir), { force: true });
 }
+
+/**
+ * A first launch sets up the app-managed local stack by itself: no choice, no address to type.
+ * An explicit web URL or forced setup (test and performance harnesses) keeps its own path, and
+ * a setup file that exists but cannot be read still goes back to the setup window.
+ */
+export async function ensureAutomaticSetup(
+  userDataDir: string,
+  localWebUrl: string,
+): Promise<DesktopSetup | null> {
+  if (
+    (await hasSavedSetup(userDataDir)) ||
+    process.env.ZARA_WEB_URL?.trim() ||
+    process.env.ZARA_FORCE_SETUP === "1"
+  )
+    return null;
+  const automatic = { mode: "new", serverUrl: localWebUrl } as const;
+  await writeSetup(userDataDir, automatic);
+  return automatic;
+}

@@ -64,6 +64,30 @@ export class IntegrationProviderSettings {
       : new PipedreamConnector({ ...config, identitySecret: this.identitySecret });
   }
 
+  /** Each provider with the name and credential fields a settings screen shows for it. */
+  describeProviders(): {
+    id: IntegrationProviderId;
+    label: string;
+    fields: { name: string; label: string; secret: boolean }[];
+  }[] {
+    return [
+      {
+        id: "composio",
+        label: "Composio",
+        fields: [{ name: "apiKey", label: "API key", secret: true }],
+      },
+      {
+        id: "pipedream",
+        label: "Pipedream",
+        fields: [
+          { name: "clientId", label: "Client ID", secret: false },
+          { name: "clientSecret", label: "Client secret", secret: true },
+          { name: "projectId", label: "Project ID", secret: false },
+        ],
+      },
+    ];
+  }
+
   /** Whether this build has an integration provider with that id. */
   has(id: string): id is IntegrationProviderId {
     return (INTEGRATION_PROVIDER_IDS as string[]).includes(id);
@@ -130,7 +154,7 @@ export class IntegrationProviderSettings {
       await adapter.listConnectedExternalIds(context);
     } catch {
       // Provider errors can contain credentials or account details.
-      throw new Error("Could not verify these credentials");
+      throw new ClientError("BAD_REQUEST", "Could not verify these credentials");
     }
     const stored = await this.secrets.put(JSON.stringify(config), context, {
       recordId: `integration-provider:${config.provider}`,

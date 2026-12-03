@@ -50,7 +50,9 @@ describe("provider ids are opaque strings", () => {
       canConfigure: true,
       needsSetup: false,
       webUrl: "https://app.example.test/integrations/setup",
-      providers: [{ id: "a-provider-since-removed", configured: true }],
+      providers: [
+        { id: "a-provider-since-removed", label: "Removed", configured: true, fields: [] },
+      ],
     };
     expect(IntegrationSetupStateSchema.parse(state)).toEqual(state);
   });

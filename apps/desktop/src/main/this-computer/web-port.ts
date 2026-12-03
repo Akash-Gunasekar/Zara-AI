@@ -1,6 +1,11 @@
 import path from "node:path";
 import { readPrivateFile } from "../setup/setup-store.js";
-import { readStackWebUrl, STACK_WEB_URL_FILE } from "./local-stack.js";
+import {
+  allocateLoopbackPort,
+  portFreeOnLoopback,
+  readStackWebUrl,
+  STACK_WEB_URL_FILE,
+} from "./local-stack.js";
 
 /** Written by the Windows installer after it checked which port is free. */
 export const INSTALL_PORT_FILE = "install-port.txt";
@@ -20,8 +25,8 @@ export type WebPortDeps = {
   stackDir: string;
   /** The origin used when nothing else decides, for example `http://127.0.0.1:45173`. */
   defaultUrl: string;
-  portFree: (port: number) => Promise<boolean>;
-  allocatePort: () => Promise<number>;
+  portFree?: (port: number) => Promise<boolean>;
+  allocatePort?: () => Promise<number>;
 };
 
 /**
@@ -54,6 +59,10 @@ export async function chooseLocalWebUrl(deps: WebPortDeps): Promise<string> {
     await readPrivateFile(path.join(deps.userDataDir, INSTALL_PORT_FILE), 16),
   );
   const defaultPort = parsePort(new URL(deps.defaultUrl).port) ?? 45173;
-  const port = await firstFreePort(installed ?? defaultPort, deps.portFree, deps.allocatePort);
+  const port = await firstFreePort(
+    installed ?? defaultPort,
+    deps.portFree ?? portFreeOnLoopback,
+    deps.allocatePort ?? allocateLoopbackPort,
+  );
   return `http://127.0.0.1:${port}`;
 }

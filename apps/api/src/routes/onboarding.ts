@@ -9,6 +9,7 @@ import {
   promptFocus,
   startOnboarding,
 } from "../account/onboarding.js";
+import { isAdmin } from "../auth/admins.js";
 import { enqueueBotIntroRun } from "./bots.js";
 import type { RouterContext } from "./context.js";
 
@@ -20,6 +21,9 @@ export function onboardingRoutes(ctx: RouterContext) {
     introduce: (actor: Actor, bot: Bot) => enqueueBotIntroRun(deps, actor, bot),
     promptFocus: (actor: Actor, botId: string) => promptFocus(onboardingDeps, actor, botId),
   };
+  /** Admins, and the owner of a desktop app's own single-person server. */
+  const canConfigureIntegrations = async (actor: Actor) =>
+    Boolean(deps.env.desktopStackToken) || (await isAdmin(deps, actor.userId));
   return {
     onboarding: {
       signupSurvey: authed.onboarding.signupSurvey.handler(async ({ context, input }) => {
@@ -81,14 +85,37 @@ export function onboardingRoutes(ctx: RouterContext) {
       }),
     },
     integrationSetup: {
-      get: authed.integrationSetup.get.handler(() => ({
-        canConfigure: false,
-        needsSetup: false,
-        webUrl: new URL("/integrations/setup", deps.env.webOrigin).toString(),
-        providers: [],
-      })),
-      save: authed.integrationSetup.save.handler(() => {
-        throw new ORPCError("FORBIDDEN");
+      get: authed.integrationSetup.get.handler(async ({ context }) => {
+        const settings = deps.integrationSettings;
+        const canConfigure = Boolean(settings) && (await canConfigureIntegrations(context.actor));
+        const providers =
+          settings && canConfigure
+            ? await Promise.all(
+                settings.describeProviders().map(async (provider) => ({
+                  ...provider,
+                  configured: await settings.configured(provider.id),
+                })),
+              )
+            : [];
+        return {
+          canConfigure,
+          needsSetup: providers.length > 0 && providers.every((provider) => !provider.configured),
+          webUrl: new URL("/integrations/setup", deps.env.webOrigin).toString(),
+          providers,
+        };
+      }),
+      save: authed.integrationSetup.save.handler(async ({ context, input }) => {
+        const settings = deps.integrationSettings;
+        if (!settings || !(await canConfigureIntegrations(context.actor)))
+          throw new ORPCError("FORBIDDEN");
+        await settings.save(input, {
+          userId: context.actor.userId,
+          spaceId: context.actor.spaceId,
+          operationId: "integrationSetup.save",
+          traceId: "integrationSetup.save",
+          signal: AbortSignal.timeout(30_000),
+        });
+        return { ok: true as const };
       }),
     },
   };

@@ -821,6 +821,69 @@ describe("billing", () => {
   });
 });
 
+describe("integration provider setup", () => {
+  function setupClient(env: { desktopStackToken?: string; adminEmails?: string[] }) {
+    const save = vi.fn().mockResolvedValue(undefined);
+    const deps = {
+      prisma: {
+        user: {
+          findUnique: vi.fn().mockResolvedValue({ email: "user@zara.test", emailVerified: true }),
+        },
+      } as unknown as PrismaClient,
+      integrationSettings: {
+        describeProviders: () => [
+          {
+            id: "composio",
+            label: "Composio",
+            fields: [{ name: "apiKey", label: "API key", secret: true }],
+          },
+        ],
+        configured: async () => false,
+        save,
+      },
+      env: { webOrigin: "http://127.0.0.1:5173", ...env },
+      dataDir: "/tmp/zara-router-test",
+    } as unknown as RouterDeps;
+    const actor = {
+      spaceId: "workspace-1",
+      userId: "user-1",
+      email: "user@zara.test",
+      isDeploymentOwner: false,
+    } satisfies Actor;
+    return { client: createRouterClient(createRouter(deps), { context: { actor } }), save };
+  }
+
+  it("hides the key form and refuses saves from an ordinary member", async () => {
+    const { client, save } = setupClient({});
+    await expect(client.integrationSetup.get()).resolves.toMatchObject({
+      canConfigure: false,
+      providers: [],
+    });
+    await expect(
+      client.integrationSetup.save({ provider: "composio", apiKey: "key" }),
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("lets the desktop app's own server and admins save the key", async () => {
+    for (const env of [{ desktopStackToken: "token" }, { adminEmails: ["user@zara.test"] }]) {
+      const { client, save } = setupClient(env);
+      await expect(client.integrationSetup.get()).resolves.toMatchObject({
+        canConfigure: true,
+        needsSetup: true,
+        providers: [expect.objectContaining({ id: "composio", configured: false })],
+      });
+      await expect(
+        client.integrationSetup.save({ provider: "composio", apiKey: "key" }),
+      ).resolves.toEqual({ ok: true });
+      expect(save).toHaveBeenCalledWith(
+        { provider: "composio", apiKey: "key" },
+        expect.objectContaining({ userId: "user-1", operationId: "integrationSetup.save" }),
+      );
+    }
+  });
+});
+
 describe("updater owner gate", () => {
   function updaterDeps() {
     const prisma = {

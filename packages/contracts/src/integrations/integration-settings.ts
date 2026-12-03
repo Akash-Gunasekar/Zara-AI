@@ -15,5 +15,14 @@ export const IntegrationSetupStateSchema = z.object({
   canConfigure: z.boolean(),
   needsSetup: z.boolean(),
   webUrl: z.string().url(),
-  providers: z.array(z.object({ id: IntegrationProviderIdSchema, configured: z.boolean() })),
+  providers: z.array(
+    z.object({
+      id: IntegrationProviderIdSchema,
+      label: z.string(),
+      configured: z.boolean(),
+      fields: z.array(z.object({ name: z.string(), label: z.string(), secret: z.boolean() })),
+    }),
+  ),
 });
+
+export type IntegrationSetupState = z.infer<typeof IntegrationSetupStateSchema>;
