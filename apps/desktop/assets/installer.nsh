@@ -1,35 +1,58 @@
 ; electron-builder includes this file from buildResources in the Windows installer.
+; The installer is a normal window (not one-click): it stays open for the whole install and lists
+; each step, including the Docker Desktop install, in the details pane.
+
+!macro customHeader
+  ShowInstDetails show
+  Var /GLOBAL ZaraPort
+!macroend
 
 !macro customInit
-  ; 1. Port check. The app serves its web UI on a local port (default 45173). If another program
-  ;    already uses it, pick the next free one and tell the person; the app reads the same choice.
+  ; Port check, before the window opens. The app serves its web UI on a local port (default
+  ; 45173). If another program uses it, the next free port is chosen; the app reads the same choice.
   InitPluginsDir
   File "/oname=$PLUGINSDIR\port-check.ps1" "${BUILD_RESOURCES_DIR}\installer\port-check.ps1"
   nsExec::ExecToStack `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$PLUGINSDIR\port-check.ps1"`
-  Pop $0
+  Pop $ZaraPort
   Pop $1
-  ${If} $0 > 1023
-  ${AndIf} $0 <> 45173
-    MessageBox MB_OK|MB_ICONINFORMATION "Port 45173, the one Zara normally uses, is already in use by another program.$\r$\n$\r$\nZara will use port $0 instead. No action is needed." /SD IDOK
+!macroend
+
+!macro customInstall
+  DetailPrint "Step 1 of 3: checking the network port"
+  ${If} $ZaraPort > 1023
+  ${AndIf} $ZaraPort <> 45173
+    DetailPrint "Port 45173 is already in use by another program. Zara will use port $ZaraPort instead."
+    MessageBox MB_OK|MB_ICONINFORMATION "Port 45173, the one Zara normally uses, is already in use by another program.$\r$\n$\r$\nZara will use port $ZaraPort instead. No action is needed." /SD IDOK
+  ${Else}
+    DetailPrint "Port 45173 is free."
   ${EndIf}
 
-  ; 2. Docker Desktop runs Zara's services. Offer to install it when it is missing.
+  DetailPrint "Step 2 of 3: checking Docker Desktop"
   nsExec::ExecToStack `cmd.exe /c where docker`
   Pop $0
   Pop $1
-  ${If} $0 <> 0
-  ${AndIfNot} ${FileExists} "$PROGRAMFILES64\Docker\Docker\Docker Desktop.exe"
-    MessageBox MB_YESNO|MB_ICONQUESTION "Zara needs Docker Desktop, which was not found on this computer.$\r$\n$\r$\nInstall it now? This takes a few minutes and may ask for administrator permission and a restart." /SD IDNO IDNO zara_skip_docker
+  ${If} $0 = 0
+  ${OrIf} ${FileExists} "$PROGRAMFILES64\Docker\Docker\Docker Desktop.exe"
+    DetailPrint "Docker Desktop is already installed."
+  ${Else}
+    DetailPrint "Docker Desktop was not found."
+    MessageBox MB_YESNO|MB_ICONQUESTION "Zara needs Docker Desktop, which was not found on this computer.$\r$\n$\r$\nInstall it now? This takes several minutes. Windows will ask for permission: choose Yes." /SD IDNO IDNO zara_skip_docker
+    DetailPrint "Installing Docker Desktop. Keep this window open."
+    DetailPrint "Windows will show a permission prompt. Choose Yes, then wait: this can take several minutes."
     nsExec::ExecToLog `winget install -e --id Docker.DockerDesktop --silent --accept-package-agreements --accept-source-agreements`
     Pop $0
-    ${If} $0 <> 0
+    ${If} $0 = 0
+      DetailPrint "Docker Desktop installed. Windows may ask for a restart; Zara will finish setting up afterwards."
+    ${Else}
+      DetailPrint "The automatic Docker install did not finish (code $0). Opening the Docker download page."
       ExecShell "open" "https://www.docker.com/products/docker-desktop/"
       MessageBox MB_OK|MB_ICONINFORMATION "The automatic Docker install did not finish. The Docker Desktop download page was opened: install it, then start Zara." /SD IDOK
-    ${Else}
-      MessageBox MB_OK|MB_ICONINFORMATION "Docker Desktop was installed. Start it once and accept its terms; restart Windows if it asks. Zara finishes its own setup the first time it opens." /SD IDOK
     ${EndIf}
     zara_skip_docker:
   ${EndIf}
+
+  DetailPrint "Step 3 of 3: Zara files installed"
+  DetailPrint "When you finish, Zara opens and sets up its services: it creates its database, downloads its images and starts them. A progress window shows each step."
 !macroend
 
 !macro customUnInstall
