@@ -4,7 +4,6 @@
 
 !macro customHeader
   ShowInstDetails show
-  Var /GLOBAL ZaraPort
 !macroend
 
 !macro customInit
@@ -13,16 +12,24 @@
   InitPluginsDir
   File "/oname=$PLUGINSDIR\port-check.ps1" "${BUILD_RESOURCES_DIR}\installer\port-check.ps1"
   nsExec::ExecToStack `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$PLUGINSDIR\port-check.ps1"`
-  Pop $ZaraPort
+  Pop $0
   Pop $1
 !macroend
 
 !macro customInstall
   DetailPrint "Step 1 of 3: checking the network port"
-  ${If} $ZaraPort > 1023
-  ${AndIf} $ZaraPort <> 45173
-    DetailPrint "Port 45173 is already in use by another program. Zara will use port $ZaraPort instead."
-    MessageBox MB_OK|MB_ICONINFORMATION "Port 45173, the one Zara normally uses, is already in use by another program.$\r$\n$\r$\nZara will use port $ZaraPort instead. No action is needed." /SD IDOK
+  ; The port check wrote its choice here before the window opened.
+  StrCpy $2 "45173"
+  ClearErrors
+  FileOpen $3 "$APPDATA\Zara\install-port.txt" r
+  ${IfNot} ${Errors}
+    FileRead $3 $2
+    FileClose $3
+  ${EndIf}
+  ${If} $2 > 1023
+  ${AndIf} $2 <> 45173
+    DetailPrint "Port 45173 is already in use by another program. Zara will use port $2 instead."
+    MessageBox MB_OK|MB_ICONINFORMATION "Port 45173, the one Zara normally uses, is already in use by another program.$\r$\n$\r$\nZara will use port $2 instead. No action is needed." /SD IDOK
   ${Else}
     DetailPrint "Port 45173 is free."
   ${EndIf}
