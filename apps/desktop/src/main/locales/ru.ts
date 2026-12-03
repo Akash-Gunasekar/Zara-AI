@@ -125,8 +125,7 @@ export const RU_MESSAGES: Record<string, string> = {
   "Invalid custom headers": "Недопустимые пользовательские заголовки",
   "That address redirects elsewhere. Enter the final Zara server address.":
     "Этот адрес перенаправляет в другое место. Введите конечный адрес сервера Zara.",
-  "That address did not respond like a Zara server.":
-    "Этот адрес ответил не так, как сервер Zara.",
+  "That address did not respond like a Zara server.": "Этот адрес ответил не так, как сервер Zara.",
   "The server answered with HTTP {status}.": "Сервер ответил с кодом HTTP {status}.",
   "Timed out reaching that address.": "Истекло время ожидания ответа по этому адресу.",
   "Nothing is listening at that address yet.": "По этому адресу пока ничего не отвечает.",
@@ -171,6 +170,8 @@ export const RU_MESSAGES: Record<string, string> = {
     "Не удалось связаться с реестром образов. Проверьте подключение к интернету и повторите попытку.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker перестал отвечать. Запустите Docker и повторите попытку.",
+  "Docker Desktop could not start. Turn on virtualization and WSL 2, restart Windows, open Docker Desktop once, then retry.":
+    "Не удалось запустить Docker Desktop. Включите виртуализацию и WSL 2, перезагрузите Windows, один раз откройте Docker Desktop и повторите попытку.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose отсутствует. Установите Docker Desktop или docker-compose-plugin и повторите попытку.",
   "Downloading Zara images failed. Check the output below, then retry.":

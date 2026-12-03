@@ -1,6 +1,6 @@
 import path from "node:path";
 import { readPrivateFile } from "../setup/setup-store.js";
-import { STACK_WEB_URL_FILE, readStackWebUrl } from "./local-stack.js";
+import { readStackWebUrl, STACK_WEB_URL_FILE } from "./local-stack.js";
 
 /** Written by the Windows installer after it checked which port is free. */
 export const INSTALL_PORT_FILE = "install-port.txt";

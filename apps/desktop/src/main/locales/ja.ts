@@ -172,6 +172,8 @@ export const JA_MESSAGES: Record<string, string> = {
     "イメージレジストリに接続できませんでした。インターネット接続を確認してから再試行してください。",
   "Docker stopped answering. Start Docker, then retry.":
     "Dockerが応答しなくなりました。Dockerを起動してから再試行してください。",
+  "Docker Desktop could not start. Turn on virtualization and WSL 2, restart Windows, open Docker Desktop once, then retry.":
+    "Docker Desktopを起動できませんでした。仮想化とWSL 2を有効にし、Windowsを再起動してDocker Desktopを一度開いてから、再試行してください。",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Composeがありません。Docker Desktopまたはdocker-compose-pluginをインストールしてから再試行してください。",
   "Downloading Zara images failed. Check the output below, then retry.":

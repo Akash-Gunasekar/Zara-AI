@@ -173,6 +173,8 @@ export const DE_MESSAGES: Record<string, string> = {
     "Die Image-Registry ist nicht erreichbar. Prüfe die Internetverbindung und versuche es erneut.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker antwortet nicht mehr. Starte Docker und versuche es erneut.",
+  "Docker Desktop could not start. Turn on virtualization and WSL 2, restart Windows, open Docker Desktop once, then retry.":
+    "Docker Desktop konnte nicht starten. Aktiviere Virtualisierung und WSL 2, starte Windows neu, öffne Docker Desktop einmal und versuche es dann erneut.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose fehlt. Installiere Docker Desktop oder das docker-compose-plugin und versuche es erneut.",
   "Downloading Zara images failed. Check the output below, then retry.":

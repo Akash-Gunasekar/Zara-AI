@@ -107,8 +107,7 @@ export const TH_MESSAGES: Record<string, string> = {
   "Could not start the local stack. Try again.": "เริ่มสแตกในเครื่องไม่สำเร็จ ลองอีกครั้ง",
   "Could not run the connection check. Try again.": "ตรวจสอบการเชื่อมต่อไม่สำเร็จ ลองอีกครั้ง",
   "Setup bridge unavailable.": "ใช้งานบริดจ์สำหรับการตั้งค่าไม่ได้",
-  "Setup could not start. Quit Zara and try again.":
-    "เริ่มการตั้งค่าไม่สำเร็จ ออกจาก Zara แล้วลองอีกครั้ง",
+  "Setup could not start. Quit Zara and try again.": "เริ่มการตั้งค่าไม่สำเร็จ ออกจาก Zara แล้วลองอีกครั้ง",
   "Enter a server address.": "กรอกที่อยู่เซิร์ฟเวอร์",
   "Enter a valid http:// or https:// address.": "กรอกที่อยู่ http:// หรือ https:// ที่ถูกต้อง",
   "Enter a valid server address. Public servers require HTTPS; a new local instance must use localhost.":
@@ -158,6 +157,8 @@ export const TH_MESSAGES: Record<string, string> = {
   "Could not reach the image registry. Check the internet connection, then retry.":
     "เข้าถึงรีจิสทรีอิมเมจไม่สำเร็จ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
   "Docker stopped answering. Start Docker, then retry.": "Docker ไม่ตอบสนอง เริ่ม Docker แล้วลองอีกครั้ง",
+  "Docker Desktop could not start. Turn on virtualization and WSL 2, restart Windows, open Docker Desktop once, then retry.":
+    "Docker Desktop เริ่มทำงานไม่ได้ เปิดใช้งานการจำลองเสมือนและ WSL 2 รีสตาร์ท Windows เปิด Docker Desktop หนึ่งครั้ง แล้วลองอีกครั้ง",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "ไม่มี Docker Compose ให้ติดตั้ง Docker Desktop หรือ docker-compose-plugin แล้วลองอีกครั้ง",
   "Downloading Zara images failed. Check the output below, then retry.":

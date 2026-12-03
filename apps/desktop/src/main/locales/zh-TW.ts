@@ -50,8 +50,7 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
   "Automatic updates are turned off for this install.": "此安裝已關閉自動更新。",
   "Automatic updates only run in an installed build.": "自動更新僅在已安裝的版本中執行。",
   "No desktop releases are published for this build yet.": "此版本尚未發佈桌面版。",
-  "Move Zara to Applications to install updates.":
-    "將 Zara 移到「應用程式」檔案夾以安裝更新項目。",
+  "Move Zara to Applications to install updates.": "將 Zara 移到「應用程式」檔案夾以安裝更新項目。",
   "Free up disk space to install updates.": "釋放磁碟空間以安裝更新項目。",
   "This update could not be verified. Reinstall Zara from a trusted download.":
     "無法驗證此更新項目。請從可信任的來源重新下載並安裝 Zara。",
@@ -156,6 +155,8 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
     "無法連線到映像檔登錄庫。請檢查網路連線後再試一次。",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker 已停止回應。請啟動 Docker 後再試一次。",
+  "Docker Desktop could not start. Turn on virtualization and WSL 2, restart Windows, open Docker Desktop once, then retry.":
+    "Docker Desktop 無法啟動。請開啟虛擬化和 WSL 2，重新啟動 Windows，開啟一次 Docker Desktop，然後重試。",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "缺少 Docker Compose。請安裝 Docker Desktop 或 docker-compose-plugin 後再試一次。",
   "Downloading Zara images failed. Check the output below, then retry.":

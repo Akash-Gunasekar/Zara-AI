@@ -167,6 +167,8 @@ export const KO_MESSAGES: Record<string, string> = {
     "이미지 레지스트리에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도하세요.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker가 응답하지 않습니다. Docker를 시작한 후 다시 시도하세요.",
+  "Docker Desktop could not start. Turn on virtualization and WSL 2, restart Windows, open Docker Desktop once, then retry.":
+    "Docker Desktop을 시작할 수 없습니다. 가상화와 WSL 2를 켜고, Windows를 다시 시작하고, Docker Desktop을 한 번 연 다음 다시 시도하세요.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose가 없습니다. Docker Desktop 또는 docker-compose-plugin을 설치한 후 다시 시도하세요.",
   "Downloading Zara images failed. Check the output below, then retry.":

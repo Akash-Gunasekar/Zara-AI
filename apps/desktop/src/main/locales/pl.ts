@@ -135,8 +135,7 @@ export const PL_MESSAGES: Record<string, string> = {
   "Invalid custom headers": "Nieprawidłowe nagłówki niestandardowe",
   "That address redirects elsewhere. Enter the final Zara server address.":
     "Ten adres przekierowuje w inne miejsce. Wpisz docelowy adres serwera Zara.",
-  "That address did not respond like a Zara server.":
-    "Ten adres nie odpowiedział jak serwer Zara.",
+  "That address did not respond like a Zara server.": "Ten adres nie odpowiedział jak serwer Zara.",
   "The server answered with HTTP {status}.": "Serwer odpowiedział kodem HTTP {status}.",
   "Timed out reaching that address.": "Przekroczono czas oczekiwania na połączenie z tym adresem.",
   "Nothing is listening at that address yet.": "Pod tym adresem nie działa jeszcze żadna usługa.",
@@ -183,6 +182,8 @@ export const PL_MESSAGES: Record<string, string> = {
     "Nie udało się połączyć z rejestrem obrazów. Sprawdź połączenie z internetem i spróbuj ponownie.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker przestał odpowiadać. Uruchom Docker i spróbuj ponownie.",
+  "Docker Desktop could not start. Turn on virtualization and WSL 2, restart Windows, open Docker Desktop once, then retry.":
+    "Nie udało się uruchomić Docker Desktop. Włącz wirtualizację i WSL 2, uruchom ponownie system Windows, otwórz raz Docker Desktop i spróbuj ponownie.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Brakuje Docker Compose. Zainstaluj Docker Desktop lub docker-compose-plugin i spróbuj ponownie.",
   "Downloading Zara images failed. Check the output below, then retry.":

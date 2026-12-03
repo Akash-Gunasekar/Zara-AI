@@ -79,8 +79,7 @@ export const FR_MESSAGES: Record<string, string> = {
     "Impossible d’ouvrir la connexion dans le navigateur. Fermez les autres tentatives de connexion et réessayez.",
   "Sign-in callback rejected. Return to Zara to retry.":
     "La réponse de connexion a été refusée. Revenez à Zara pour réessayer.",
-  "You can close this tab and return to Zara.":
-    "Vous pouvez fermer cet onglet et revenir à Zara.",
+  "You can close this tab and return to Zara.": "Vous pouvez fermer cet onglet et revenir à Zara.",
   "Set up Zara": "Configurer Zara",
   "Quit Zara": "Quitter Zara",
   "Welcome to Zara": "Bienvenue dans Zara",
@@ -170,6 +169,8 @@ export const FR_MESSAGES: Record<string, string> = {
     "Impossible de joindre le registre d’images. Vérifiez la connexion Internet, puis réessayez.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker ne répond plus. Démarrez Docker, puis réessayez.",
+  "Docker Desktop could not start. Turn on virtualization and WSL 2, restart Windows, open Docker Desktop once, then retry.":
+    "Docker Desktop n’a pas pu démarrer. Active la virtualisation et WSL 2, redémarre Windows, ouvre Docker Desktop une fois, puis réessaie.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose est absent. Installez Docker Desktop ou le docker-compose-plugin, puis réessayez.",
   "Downloading Zara images failed. Check the output below, then retry.":

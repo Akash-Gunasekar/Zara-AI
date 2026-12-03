@@ -153,6 +153,8 @@ export const ZH_CN_MESSAGES: Record<string, string> = {
     "无法连接镜像仓库。请检查网络连接后重试。",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker 已停止响应。请启动 Docker 后重试。",
+  "Docker Desktop could not start. Turn on virtualization and WSL 2, restart Windows, open Docker Desktop once, then retry.":
+    "Docker Desktop 无法启动。请开启虚拟化和 WSL 2，重启 Windows，打开一次 Docker Desktop，然后重试。",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "缺少 Docker Compose。请安装 Docker Desktop 或 docker-compose-plugin 后重试。",
   "Downloading Zara images failed. Check the output below, then retry.":

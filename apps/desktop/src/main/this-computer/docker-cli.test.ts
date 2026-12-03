@@ -214,6 +214,7 @@ describe("dockerSpawnEnv", () => {
 describe("classifyDockerFailure", () => {
   it.each([
     ["Cannot connect to the Docker daemon at unix:///var/run/docker.sock", "daemon-down"],
+    ["Error response from daemon: Docker Desktop is unable to start", "engine-cannot-start"],
     [
       "error during connect: Head http://%2F%2F.%2Fpipe: open //./pipe: file not found",
       "daemon-down",

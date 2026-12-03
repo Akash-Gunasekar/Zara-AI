@@ -336,6 +336,10 @@ export function stackFailureMessage(
       return t("Could not reach the image registry. Check the internet connection, then retry.");
     case "daemon-down":
       return t("Docker stopped answering. Start Docker, then retry.");
+    case "engine-cannot-start":
+      return t(
+        "Docker Desktop could not start. Turn on virtualization and WSL 2, restart Windows, open Docker Desktop once, then retry.",
+      );
     case "socket-permission":
       return dockerGroupHint();
     case "compose-missing":

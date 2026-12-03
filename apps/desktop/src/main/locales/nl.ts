@@ -172,6 +172,8 @@ export const NL_MESSAGES: Record<string, string> = {
     "Het image-register is niet bereikbaar. Controleer de internetverbinding en probeer het opnieuw.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker reageert niet meer. Start Docker en probeer het opnieuw.",
+  "Docker Desktop could not start. Turn on virtualization and WSL 2, restart Windows, open Docker Desktop once, then retry.":
+    "Docker Desktop kon niet starten. Schakel virtualisatie en WSL 2 in, start Windows opnieuw op, open Docker Desktop één keer en probeer het opnieuw.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose ontbreekt. Installeer Docker Desktop of de docker-compose-plugin en probeer het opnieuw.",
   "Downloading Zara images failed. Check the output below, then retry.":

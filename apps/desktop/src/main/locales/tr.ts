@@ -166,6 +166,8 @@ export const TR_MESSAGES: Record<string, string> = {
     "Görüntü kayıt defterine ulaşılamadı. İnternet bağlantısını denetleyip yeniden deneyin.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker yanıt vermeyi bıraktı. Docker’ı başlatıp yeniden deneyin.",
+  "Docker Desktop could not start. Turn on virtualization and WSL 2, restart Windows, open Docker Desktop once, then retry.":
+    "Docker Desktop başlatılamadı. Sanallaştırmayı ve WSL 2’yi açın, Windows’u yeniden başlatın, Docker Desktop’ı bir kez açın ve yeniden deneyin.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose eksik. Docker Desktop’ı veya docker-compose-plugin’i yükleyip yeniden deneyin.",
   "Downloading Zara images failed. Check the output below, then retry.":

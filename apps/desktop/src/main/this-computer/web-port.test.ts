@@ -1,4 +1,4 @@
-import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -22,9 +22,9 @@ describe("firstFreePort", () => {
 
   it("walks upward past ports in use", async () => {
     const taken = new Set([45173, 45174]);
-    await expect(
-      firstFreePort(45173, async (p) => !taken.has(p), neverAllocate),
-    ).resolves.toBe(45175);
+    await expect(firstFreePort(45173, async (p) => !taken.has(p), neverAllocate)).resolves.toBe(
+      45175,
+    );
   });
 
   it("asks the system for a port when the whole range is taken", async () => {

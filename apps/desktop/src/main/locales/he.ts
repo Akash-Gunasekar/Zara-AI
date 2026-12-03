@@ -164,6 +164,8 @@ export const HE_MESSAGES: Record<string, string> = {
     "לא ניתן היה להגיע למאגר האימג׳ים. יש לבדוק את החיבור לאינטרנט ולנסות שוב.",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker הפסיק להגיב. יש להפעיל את Docker ולנסות שוב.",
+  "Docker Desktop could not start. Turn on virtualization and WSL 2, restart Windows, open Docker Desktop once, then retry.":
+    "Docker Desktop לא הצליח להתחיל. הפעל וירטואליזציה ו-WSL 2, הפעל מחדש את Windows, פתח את Docker Desktop פעם אחת ונסה שוב.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose חסר. יש להתקין את Docker Desktop או את docker-compose-plugin ולנסות שוב.",
   "Downloading Zara images failed. Check the output below, then retry.":

@@ -34,7 +34,16 @@
     DetailPrint "Port 45173 is free."
   ${EndIf}
 
-  DetailPrint "Step 2 of 3: checking Docker Desktop"
+  DetailPrint "Step 2 of 3: checking virtualization and Docker Desktop"
+  nsExec::ExecToStack `powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$$cs=Get-CimInstance Win32_ComputerSystem; $$cpu=Get-CimInstance Win32_Processor | Select-Object -First 1; if($$cs.HypervisorPresent -or $$cpu.VirtualizationFirmwareEnabled){exit 0}else{exit 1}"`
+  Pop $0
+  Pop $1
+  ${If} $0 <> 0
+    DetailPrint "Virtualization looks turned off. Docker Desktop cannot start without it."
+    MessageBox MB_OK|MB_ICONEXCLAMATION "Virtualization appears to be turned off on this computer. Docker Desktop, which Zara needs, cannot start without it.$\r$\n$\r$\nAfter this install finishes, restart the computer, open the BIOS/UEFI settings and turn on Intel VT-x or AMD SVM (virtualization). Then start Zara again." /SD IDOK
+  ${Else}
+    DetailPrint "Virtualization is available."
+  ${EndIf}
   nsExec::ExecToStack `cmd.exe /c where docker`
   Pop $0
   Pop $1

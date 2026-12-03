@@ -326,6 +326,7 @@ function killProcessTree(pid: number | undefined) {
 
 export type DockerFailureKind =
   | "daemon-down"
+  | "engine-cannot-start"
   | "socket-permission"
   | "compose-missing"
   | "image-not-found"
@@ -340,6 +341,13 @@ const DAEMON_DOWN = [
   "error during connect",
   "docker desktop is starting",
   "the system cannot find the file specified",
+];
+const ENGINE_CANNOT_START = [
+  "docker desktop is unable to start",
+  "docker desktop is unable to start the linux engine",
+  "wsl 2 is not installed",
+  "virtualization support not detected",
+  "hardware assisted virtualization",
 ];
 const SOCKET_PERMISSION = [
   "permission denied while trying to connect",
@@ -381,6 +389,7 @@ export function classifyDockerFailure(output: string): DockerFailureKind {
   const text = output.toLowerCase();
   const matches = (needles: string[]) => needles.some((needle) => text.includes(needle));
   if (matches(SOCKET_PERMISSION)) return "socket-permission";
+  if (matches(ENGINE_CANNOT_START)) return "engine-cannot-start";
   if (matches(DAEMON_DOWN)) return "daemon-down";
   if (matches(COMPOSE_MISSING)) return "compose-missing";
   if (matches(PORT_IN_USE)) return "port-in-use";

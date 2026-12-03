@@ -164,6 +164,8 @@ export const HI_MESSAGES: Record<string, string> = {
     "इमेज रजिस्ट्री तक नहीं पहुँच सके। इंटरनेट कनेक्शन जाँचें, फिर से कोशिश करें।",
   "Docker stopped answering. Start Docker, then retry.":
     "Docker ने जवाब देना बंद कर दिया। Docker शुरू करें, फिर से कोशिश करें।",
+  "Docker Desktop could not start. Turn on virtualization and WSL 2, restart Windows, open Docker Desktop once, then retry.":
+    "Docker Desktop शुरू नहीं हो सका। वर्चुअलाइज़ेशन और WSL 2 चालू करें, Windows को रीस्टार्ट करें, Docker Desktop को एक बार खोलें, फिर दोबारा कोशिश करें।",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose नहीं है। Docker Desktop या docker-compose-plugin इंस्टॉल करें, फिर से कोशिश करें।",
   "Downloading Zara images failed. Check the output below, then retry.":
